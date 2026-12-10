@@ -1,0 +1,363 @@
+{
+  "designs": [
+    {
+      "key": "warren",
+      "title": "Design 1 \u2014 Classic Equilateral Warren Truss",
+      "short_name": "1. Warren",
+      "span_cm": 52.0,
+      "width_cm": 10.0,
+      "height_cm": 11.26,
+      "mass_g": {
+        "straw_g": 34.815,
+        "deck_g": 14.0,
+        "glue_g": 8.1,
+        "total_g": 56.915,
+        "node_count": 18.0,
+        "member_count": 46.0
+      },
+      "max_node_degree": 7,
+      "max_midspan_deflection_mm": 0.1786,
+      "max_global_deflection_mm": 0.1786,
+      "min_buckling_sf": 16.054,
+      "min_overall_sf": 16.054,
+      "governing_member": "TC_B_1",
+      "governing_mode": "Euler Buckling",
+      "predicted_failure_cart_g": 8504.3,
+      "predicted_efficiency_ratio": 149.42,
+      "statics_max_error_n": 3.9968028886505635e-14,
+      "constraints": {
+        "clear_span_ge_50cm": true,
+        "mass_le_150g": true,
+        "width_ge_8cm": true,
+        "height_le_25cm": true,
+        "no_support_uplift": true,
+        "statics_equilibrium_ok": true,
+        "passes_500g_cart": true
+      }
+    },
+    {
+      "key": "pratt",
+      "title": "Design 2 \u2014 6-Bay Pratt Truss (Tension Diagonals)",
+      "short_name": "2. Pratt",
+      "span_cm": 52.0,
+      "width_cm": 10.0,
+      "height_cm": 14.0,
+      "mass_g": {
+        "straw_g": 44.416,
+        "deck_g": 14.0,
+        "glue_g": 10.8,
+        "total_g": 69.216,
+        "node_count": 24.0,
+        "member_count": 64.0
+      },
+      "max_node_degree": 8,
+      "max_midspan_deflection_mm": 0.1557,
+      "max_global_deflection_mm": 0.1559,
+      "min_buckling_sf": 10.894,
+      "min_overall_sf": 10.894,
+      "governing_member": "EP_R_B",
+      "governing_mode": "Euler Buckling",
+      "predicted_failure_cart_g": 5838.8,
+      "predicted_efficiency_ratio": 84.36,
+      "statics_max_error_n": 3.2862601528904634e-14,
+      "constraints": {
+        "clear_span_ge_50cm": true,
+        "mass_le_150g": true,
+        "width_ge_8cm": true,
+        "height_le_25cm": true,
+        "no_support_uplift": true,
+        "statics_equilibrium_ok": true,
+        "passes_500g_cart": true
+      }
+    },
+    {
+      "key": "k_truss",
+      "title": "Design 3 \u2014 Anti-Buckling K-Truss",
+      "short_name": "3. K-Truss",
+      "span_cm": 52.0,
+      "width_cm": 10.0,
+      "height_cm": 15.0,
+      "mass_g": {
+        "straw_g": 51.089,
+        "deck_g": 14.0,
+        "glue_g": 17.1,
+        "total_g": 82.189,
+        "node_count": 38.0,
+        "member_count": 94.0
+      },
+      "max_node_degree": 8,
+      "max_midspan_deflection_mm": 0.1073,
+      "max_global_deflection_mm": 0.1073,
+      "min_buckling_sf": 36.5,
+      "min_overall_sf": 25.14,
+      "governing_member": "BC_B_2",
+      "governing_mode": "Joint/Tensile Limit",
+      "predicted_failure_cart_g": 13725.0,
+      "predicted_efficiency_ratio": 166.99,
+      "statics_max_error_n": 1.0391687510491465e-13,
+      "constraints": {
+        "clear_span_ge_50cm": true,
+        "mass_le_150g": true,
+        "width_ge_8cm": true,
+        "height_le_25cm": true,
+        "no_support_uplift": true,
+        "statics_equilibrium_ok": true,
+        "passes_500g_cart": true
+      }
+    },
+    {
+      "key": "tied_arch",
+      "title": "Design 4 \u2014 Tied-Arch / Bowstring Polygonal Truss",
+      "short_name": "4. Tied-Arch",
+      "span_cm": 52.0,
+      "width_cm": 10.0,
+      "height_cm": 18.0,
+      "mass_g": {
+        "straw_g": 43.981,
+        "deck_g": 14.0,
+        "glue_g": 10.8,
+        "total_g": 68.781,
+        "node_count": 24.0,
+        "member_count": 64.0
+      },
+      "max_node_degree": 8,
+      "max_midspan_deflection_mm": 0.113,
+      "max_global_deflection_mm": 0.1248,
+      "min_buckling_sf": 15.059,
+      "min_overall_sf": 15.059,
+      "governing_member": "AR_5_F",
+      "governing_mode": "Euler Buckling",
+      "predicted_failure_cart_g": 8070.1,
+      "predicted_efficiency_ratio": 117.33,
+      "statics_max_error_n": 3.197442310920451e-14,
+      "constraints": {
+        "clear_span_ge_50cm": true,
+        "mass_le_150g": true,
+        "width_ge_8cm": true,
+        "height_le_25cm": true,
+        "no_support_uplift": true,
+        "statics_equilibrium_ok": true,
+        "passes_500g_cart": true
+      }
+    },
+    {
+      "key": "camelback_space",
+      "title": "Design 5 \u2014 Variable-Depth Tapered Space-Truss (Camelback 3D)",
+      "short_name": "5. Camelback 3D",
+      "span_cm": 52.0,
+      "width_cm": 11.0,
+      "height_cm": 19.0,
+      "mass_g": {
+        "straw_g": 54.228,
+        "deck_g": 15.4,
+        "glue_g": 10.8,
+        "total_g": 80.428,
+        "node_count": 24.0,
+        "member_count": 64.0
+      },
+      "max_node_degree": 8,
+      "max_midspan_deflection_mm": 0.0714,
+      "max_global_deflection_mm": 0.0757,
+      "min_buckling_sf": 21.959,
+      "min_overall_sf": 21.959,
+      "governing_member": "DP_R2_B",
+      "governing_mode": "Euler Buckling",
+      "predicted_failure_cart_g": 10795.2,
+      "predicted_efficiency_ratio": 134.22,
+      "statics_max_error_n": 4.085620730620576e-14,
+      "constraints": {
+        "clear_span_ge_50cm": true,
+        "mass_le_150g": true,
+        "width_ge_8cm": true,
+        "height_le_25cm": true,
+        "no_support_uplift": true,
+        "statics_equilibrium_ok": true,
+        "passes_500g_cart": true
+      }
+    }
+  ],
+  "decision_matrix": [
+    {
+      "rank": 1,
+      "key": "k_truss",
+      "short_name": "3. K-Truss",
+      "scores_10": {
+        "efficiency": 10.0,
+        "deflection": 6.649,
+        "buckling_sf": 10.0,
+        "buildability": 6.342,
+        "weight_margin": 7.285,
+        "creativity": 8.0
+      },
+      "total_score_10": 8.31
+    },
+    {
+      "rank": 2,
+      "key": "camelback_space",
+      "short_name": "5. Camelback 3D",
+      "scores_10": {
+        "efficiency": 8.038,
+        "deflection": 10.0,
+        "buckling_sf": 6.016,
+        "buildability": 8.0,
+        "weight_margin": 7.474,
+        "creativity": 9.6
+      },
+      "total_score_10": 8.12
+    },
+    {
+      "rank": 3,
+      "key": "warren",
+      "short_name": "1. Warren",
+      "scores_10": {
+        "efficiency": 8.948,
+        "deflection": 3.996,
+        "buckling_sf": 4.398,
+        "buildability": 10.0,
+        "weight_margin": 10.0,
+        "creativity": 5.5
+      },
+      "total_score_10": 6.966
+    },
+    {
+      "rank": 4,
+      "key": "tied_arch",
+      "short_name": "4. Tied-Arch",
+      "scores_10": {
+        "efficiency": 7.026,
+        "deflection": 6.315,
+        "buckling_sf": 4.126,
+        "buildability": 8.0,
+        "weight_margin": 8.725,
+        "creativity": 8.8
+      },
+      "total_score_10": 6.797
+    },
+    {
+      "rank": 5,
+      "key": "pratt",
+      "short_name": "2. Pratt",
+      "scores_10": {
+        "efficiency": 5.051,
+        "deflection": 4.584,
+        "buckling_sf": 2.985,
+        "buildability": 8.0,
+        "weight_margin": 8.679,
+        "creativity": 6.5
+      },
+      "total_score_10": 5.495
+    }
+  ],
+  "sensitivity": {
+    "Baseline (Plan)": [
+      [
+        "3. K-Truss",
+        8.31
+      ],
+      [
+        "5. Camelback 3D",
+        8.12
+      ],
+      [
+        "1. Warren",
+        6.966
+      ],
+      [
+        "4. Tied-Arch",
+        6.797
+      ],
+      [
+        "2. Pratt",
+        5.495
+      ]
+    ],
+    "Efficiency-Focused": [
+      [
+        "3. K-Truss",
+        8.66
+      ],
+      [
+        "5. Camelback 3D",
+        8.024
+      ],
+      [
+        "1. Warren",
+        7.161
+      ],
+      [
+        "4. Tied-Arch",
+        6.784
+      ],
+      [
+        "2. Pratt",
+        5.37
+      ]
+    ],
+    "Stiffness-Focused": [
+      [
+        "5. Camelback 3D",
+        8.416
+      ],
+      [
+        "3. K-Truss",
+        7.99
+      ],
+      [
+        "4. Tied-Arch",
+        6.642
+      ],
+      [
+        "1. Warren",
+        6.171
+      ],
+      [
+        "2. Pratt",
+        5.277
+      ]
+    ],
+    "Buildability-Focused": [
+      [
+        "5. Camelback 3D",
+        8.115
+      ],
+      [
+        "3. K-Truss",
+        7.746
+      ],
+      [
+        "1. Warren",
+        7.651
+      ],
+      [
+        "4. Tied-Arch",
+        7.173
+      ],
+      [
+        "2. Pratt",
+        6.211
+      ]
+    ],
+    "Equal Weights": [
+      [
+        "5. Camelback 3D",
+        8.188
+      ],
+      [
+        "3. K-Truss",
+        8.046
+      ],
+      [
+        "4. Tied-Arch",
+        7.165
+      ],
+      [
+        "1. Warren",
+        7.14
+      ],
+      [
+        "2. Pratt",
+        5.966
+      ]
+    ]
+  }
+}

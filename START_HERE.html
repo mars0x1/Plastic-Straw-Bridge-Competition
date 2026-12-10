@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ENGR002 Straw Bridge — Main Project Hub</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; padding: 28px 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 6px 0; font-size: 26px; color: #f8fafc; }
+  .sub { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+  .section-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #38bdf8; margin: 24px 0 12px 0;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .card.featured { border: 2px solid #0284c7; background: #162238; }
+  .card.print { border-color: #16a34a; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 5px; width: fit-content;
+  }
+  .t-blue { background: #1e3a8a; color: #bfdbfe; }
+  .t-green { background: #14532d; color: #bbf7d0; }
+  .t-amber { background: #78350f; color: #fde68a; }
+  .card h2 { margin: 0; font-size: 17px; color: #f8fafc; }
+  .card p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+  a.btn {
+    display: inline-block; text-align: center; padding: 9px 14px; border-radius: 7px;
+    background: #0284c7; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none;
+  }
+  a.btn:hover { background: #0369a1; }
+  a.btn.green { background: #16a34a; }
+  a.btn.green:hover { background: #15803d; }
+  a.btn.slate { background: #334155; }
+  a.btn.slate:hover { background: #475569; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ENGR002 Straw Bridge — Main Project Hub</h1>
+  <div class="sub">Winning Design: <b>Design 3 — Anti-Buckling K-Truss</b> (Score: 8.31/10 &bull; Clear Span: 52 cm &bull; Total Length: 58 cm &bull; Calibrated Mass: ~82 g)</div>
+
+  <div class="section-title">1. Interactive 3D Pages (Keep Open on Laptop)</div>
+  <div class="grid">
+    <div class="card featured">
+      <span class="tag t-blue">3D BUILD, JOINTS &amp; POLES GUIDE</span>
+      <h2>K-Truss 3D Build &amp; High-Pole Piers Workbench</h2>
+      <p>Walk through all <b>8 assembly steps</b> in 3D, zoomed-in steps for all <b>5 joint types</b>, plus <b>Tab 3: Easy-Build 15 cm Support Piers</b> (max 2 straws/joint, 51.0 cm clear span).</p>
+      <a class="btn" href="interactive/k_truss_build_guide_3d.html">Open 3D Build &amp; Joint Guide</a>
+    </div>
+
+    <div class="card featured">
+      <span class="tag t-blue">3D LOAD &amp; COLLAPSE SIMULATOR</span>
+      <h2>3D Moving-Cart Load Simulator</h2>
+      <p>Switch between all <b>5 ranked bridge designs</b>, drag the <b>Cart Weight</b> (100 g &ndash; 8,000 g) and <b>Speed</b> sliders, test straw quality profiles, and watch real hinge collapse when overloaded.</p>
+      <a class="btn" href="interactive/bridge_simulator_3d.html">Open 3D Load Simulator</a>
+    </div>
+  </div>
+
+  <div class="section-title">2. What to Print for Your Worktable</div>
+  <div class="grid">
+    <div class="card print">
+      <span class="tag t-green">MUST PRINT (100% ACTUAL SIZE)</span>
+      <h2>1:1 Full-Scale K-Truss Blueprint (6 A4 Pages)</h2>
+      <p>Print at <b>100% Actual Size</b>: <b>Pages 1&ndash;2</b> (Side View), <b>Pages 3&ndash;4</b> (Bottom Deck Plan), <b>Pages 5&ndash;6</b> (Top Frame Plan). Tape at <code>x = 26.0 cm</code> &amp; cover with wax paper.</p>
+      <a class="btn green" href="build_guide/K_Truss_1to1_Printable_Template.pdf">Open Printable 1:1 PDF (6 Pages)</a>
+    </div>
+
+    <div class="card print">
+      <span class="tag t-green">RECOMMENDED PRINT (1 SHEET)</span>
+      <h2>All 5 Joints: Step 1 &rarr; 2 &rarr; 3 Visual Sheet</h2>
+      <p>One quick-reference chart showing Step 1 (Prep/Collar), Step 2 (Fit/Notch), and Step 3 (Glue/Lock) for every single joint type on the bridge.</p>
+      <a class="btn green" href="build_guide/04_all_joints_3step_visual.png">Open 5x3 Joint Sheet</a>
+    </div>
+
+    <div class="card print">
+      <span class="tag t-green">RECOMMENDED PRINT (1 SHEET)</span>
+      <h2>Smart Cut List &amp; 6-Stage Assembly Plan</h2>
+      <p>Exact straw lengths and quantities (~45&ndash;50 straight 20 cm black straws total) plus the team assembly order for 4&ndash;6 members.</p>
+      <a class="btn green" href="build_guide/03_k_truss_assembly_and_cutlist.png">Open Cut List &amp; Sequence</a>
+    </div>
+  </div>
+
+  <div class="section-title">3. Rules Reference, Slides &amp; FEA Results</div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag t-amber">RULES &amp; SUPPORTS</span>
+      <h2>Clear Span (50 cm), Constraints &amp; High-Pole Piers</h2>
+      <p>Visual blueprints for the 50 cm clear span rule, test blocks, and the <b>15 cm Easy-Build Straw Piers</b> (max 2 straws/joint, 51.0 cm free-resting clear gap).</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn slate" style="flex:1;" href="build_guide/01_constraints_and_supports.png">Constraints</a>
+        <a class="btn slate" style="flex:1;" href="build_guide/06_high_pole_piers_guide.png">15 cm Easy Poles</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag t-amber">SLIDES &amp; MANUAL</span>
+      <h2>Build Guide PowerPoint &amp; Written Manual</h2>
+      <p>7-slide visual build deck (<code>.pptx</code>) and complete node-by-node written build instructions.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn slate" style="flex:1;" href="build_guide/ENGR002_K_Truss_Build_Guide.pptx">Download PPTX</a>
+        <a class="btn slate" style="flex:1;" href="build_guide/K_TRUSS_COMPLETE_BUILD_MANUAL.md">Read Manual</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag t-amber">FEA &amp; DECISION MATRIX</span>
+      <h2>5-Design Comparison &amp; Decision Matrix</h2>
+      <p>Side-by-side 3D FEA comparison charts, Decision Matrix sensitivity check, and Autodesk Robot 2027 cross-verification.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn slate" style="flex:1;" href="plots/00_cross_design_comparison.png">Comparison</a>
+        <a class="btn slate" style="flex:1;" href="plots/01_decision_matrix.png">Matrix</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

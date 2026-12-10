@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plastic Straw Bridge Competition — ENGR002 BAU Hub</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #e2e8f0; padding: 28px 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 6px 0; font-size: 26px; color: #f8fafc; }
+  .sub { color: #cbd5e1; font-size: 14px; margin-bottom: 8px; }
+  .authors { color: #94a3b8; font-size: 13px; margin-bottom: 22px; line-height: 1.5; }
+  .section-title {
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #38bdf8; margin: 24px 0 12px 0;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .card.featured { border: 2px solid #0284c7; background: #162238; }
+  .card.print { border-color: #16a34a; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
+    border-radius: 5px; width: fit-content;
+  }
+  .t-blue { background: #1e3a8a; color: #bfdbfe; }
+  .t-green { background: #14532d; color: #bbf7d0; }
+  .t-amber { background: #78350f; color: #fde68a; }
+  .card h2 { margin: 0; font-size: 17px; color: #f8fafc; }
+  .card p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+  a.btn {
+    display: inline-block; text-align: center; padding: 9px 14px; border-radius: 7px;
+    background: #0284c7; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none;
+  }
+  a.btn:hover { background: #0369a1; }
+  a.btn.green { background: #16a34a; }
+  a.btn.green:hover { background: #15803d; }
+  a.btn.slate { background: #334155; }
+  a.btn.slate:hover { background: #475569; }
+  .footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid #334155;
+    font-size: 12.5px; color: #94a3b8; line-height: 1.6;
+  }
+  .footer a { color: #38bdf8; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Plastic Straw Bridge Competition — ENGR002 Project Hub</h1>
+  <div class="sub">Winning Design: <b>Design 3 — Anti-Buckling K-Truss</b> (Score: 8.31/10 &bull; Clear Span: 51.0 cm gap / 52 cm truss &bull; Est. Mass: 82.2 g)</div>
+  <div class="authors">
+    <b>Team (Beirut Arab University — Dr. Ziad Osman):</b>
+    Marcel Samer Malaeb (202704219) &bull; Ahmed Almasri (202702818, Sec. A) &bull; Ahmed Safa (202702102) &bull; Mohamed Nassar (202602521) &bull; Hachem Hachem (202701637, Sec. C)
+  </div>
+
+  <div class="section-title">1. Interactive 3D Web Simulators &amp; Models</div>
+  <div class="grid">
+    <div class="card featured">
+      <span class="tag t-blue">3D LOAD &amp; COLLAPSE SIMULATOR</span>
+      <h2>Interactive 3D Moving-Cart Simulator (All 5 Designs)</h2>
+      <p>Switch between all <b>5 ranked 3D bridge designs</b> (Warren, Pratt, K-Truss, Tied-Arch, Camelback 3D), adjust <b>Cart Weight</b> and <b>Speed</b>, and inspect live forces.</p>
+      <a class="btn" href="interactive/bridge_simulator_3d.html">Open 3D Load Simulator</a>
+    </div>
+
+    <div class="card featured">
+      <span class="tag t-blue">3D BUILD, JOINTS &amp; PIERS GUIDE</span>
+      <h2>K-Truss 3D Build &amp; 15 cm Support Piers Workbench</h2>
+      <p>Rotate and inspect all <b>8 assembly steps</b> in 3D, zoomed-in steps for all <b>5 joint types</b>, plus <b>Tab 3: Easy-Build 15 cm Support Piers</b> (51.0 cm clear span).</p>
+      <a class="btn" href="interactive/k_truss_build_guide_3d.html">Open 3D Build &amp; Joint Guide</a>
+    </div>
+  </div>
+
+  <div class="section-title">2. Individual 3D Bridge FEA Models &amp; Reports</div>
+  <div class="grid">
+    <div class="card print">
+      <span class="tag t-green">SUBMISSION DOCUMENTS</span>
+      <h2>Technical Report &amp; Presentation Slides</h2>
+      <p>Official BAU ENGR002 Technical Report PDF and 7-slide visual presentation explaining straw calibration, all five 3D models, and the K-Truss build plan.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn green" style="flex:1;" href="submission/ENGR002_Technical_Report.pdf">Report PDF</a>
+        <a class="btn green" style="flex:1;" href="submission/ENGR002_Final_Presentation.pdf">Slides PDF</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag t-blue">5 CANDIDATE 3D VIEWERS</span>
+      <h2>Explore Each Simulated 3D Topology</h2>
+      <p>Open interactive Plotly 3D deflection/axial force models for each bridge tested:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <a class="btn slate" style="flex:1;" href="interactive/k_truss_3d.html">3. K-Truss (#1)</a>
+        <a class="btn slate" style="flex:1;" href="interactive/camelback_space_3d.html">5. Camelback</a>
+        <a class="btn slate" style="flex:1;" href="interactive/warren_3d.html">1. Warren</a>
+        <a class="btn slate" style="flex:1;" href="interactive/tied_arch_3d.html">4. Tied-Arch</a>
+        <a class="btn slate" style="flex:1;" href="interactive/pratt_3d.html">2. Pratt</a>
+      </div>
+    </div>
+
+    <div class="card print">
+      <span class="tag t-green">1:1 PRINTABLE BLUEPRINTS</span>
+      <h2>Printable 1:1 Blueprint &amp; Joint Reference</h2>
+      <p>Actual-size A4 build templates, 5-joint visual chart, and 15 cm support pier cut list.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn green" style="flex:1;" href="build_guide/K_Truss_1to1_Printable_Template.pdf">1:1 PDF</a>
+        <a class="btn green" style="flex:1;" href="build_guide/04_all_joints_3step_visual.png">Joint Sheet</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">3. Rules, 3D Showcase Plots &amp; Comparison Charts</div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag t-amber">3D VISUALS</span>
+      <h2>All 5 Designs Gallery &amp; K-Truss 3D Showcase</h2>
+      <p>High-resolution 3D renders and calibration flowchart generated directly from our simulation models.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn slate" style="flex:1;" href="plots/07_all_5_designs_3d_gallery.png">All 5 3D</a>
+        <a class="btn slate" style="flex:1;" href="plots/08_k_truss_3d_showcase.png">K-Truss 3D</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag t-amber">RULES &amp; PIERS</span>
+      <h2>Compliance Rules &amp; 15 cm Piers Blueprint</h2>
+      <p>Clear-span compliance geometry (51.0 cm gap) and max-2-straws-per-joint 15 cm piers.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn slate" style="flex:1;" href="build_guide/01_constraints_and_supports.png">Rules</a>
+        <a class="btn slate" style="flex:1;" href="build_guide/06_high_pole_piers_guide.png">15 cm Piers</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag t-amber">FEA &amp; DECISION MATRIX</span>
+      <h2>5-Design Metrics &amp; Decision Rankings</h2>
+      <p>Calibrated moving-load metrics, decision matrix scores, and sensitivity analysis.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn slate" style="flex:1;" href="plots/00_cross_design_comparison.png">Metrics</a>
+        <a class="btn slate" style="flex:1;" href="plots/01_decision_matrix.png">Matrix</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>Open-Source Repository &amp; License:</b>
+    Source code, 3D models, CAD (<code>.dxf</code> / <code>.rtd</code>), and simulations are hosted on
+    <a href="https://github.com/mars0x1/Plastic-Straw-Bridge-Competition">GitHub (Plastic-Straw-Bridge-Competition)</a> under the
+    <a href="LICENSE">MIT License</a> &mdash; free to reuse for study and research with credit to our team.
+  </div>
+</div>
+</body>
+</html>
