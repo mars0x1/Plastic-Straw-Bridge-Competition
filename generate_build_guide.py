@@ -32,11 +32,11 @@ def make_constraints_and_supports_diagram(out_path: Path) -> None:
     ax1.text(26, -14.2, "TESTING TABLE / FLOOR SURFACE (Bridge may NOT be glued or clamped here!)",
              ha="center", va="center", fontsize=9.5, fontweight="bold", color="#334155")
 
-    # Left & Right Home Test Supports (12 cm tall, 10 cm deep)
+    # Left & Right Free-Resting 15 cm Straw Support Piers
     ax1.add_patch(Rectangle((-10, -12), 11.0, 12.0, facecolor="#fef3c7", edgecolor="#b45309", lw=1.8))
     ax1.add_patch(Rectangle((51.0, -12), 11.0, 12.0, facecolor="#fef3c7", edgecolor="#b45309", lw=1.8))
-    ax1.text(-4.5, -4.0, "Left Support\n(Books / Wood)\n10-15 cm tall", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#78350f")
-    ax1.text(56.5, -4.0, "Right Support\n(Books / Wood)\n10-15 cm tall", ha="center", va="center", fontsize=8.3, fontweight="bold", color="#78350f")
+    ax1.text(-4.5, -4.0, "Left Pier\n15 cm Straw\n(Free-Resting)", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#78350f")
+    ax1.text(56.5, -4.0, "Right Pier\n15 cm Straw\n(Free-Resting)", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#78350f")
 
     # 50 cm Clear Span dimension arrow (inner face x=1 to inner face x=51)
     ax1.plot([1.0, 1.0], [-12, 0], "--", color="#dc2626", lw=1.2)
@@ -103,7 +103,7 @@ def make_constraints_and_supports_diagram(out_path: Path) -> None:
 
     # Left: Cross-Section End View (Width >= 8 cm)
     ax2.add_patch(Rectangle((2, -3.5), 14, 3.0, facecolor="#fef3c7", edgecolor="#b45309", lw=1.5))
-    ax2.text(9, -2.0, "Support Block\n(Width >= 10 cm)", ha="center", va="center", fontsize=8, fontweight="bold", color="#78350f")
+    ax2.text(9, -2.0, "15 cm Straw Pier\n(Width >= 10 cm)", ha="center", va="center", fontsize=8, fontweight="bold", color="#78350f")
     ax2.plot([4, 14], [0, 0], color="#1d4ed8", lw=4)
     ax2.plot([4, 4], [0, 10], color="#2563eb", lw=3.5)
     ax2.plot([14, 14], [0, 10], color="#2563eb", lw=3.5)
