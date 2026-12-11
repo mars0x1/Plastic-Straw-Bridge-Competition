@@ -69,33 +69,36 @@ def _extract_k_truss_assembly_steps() -> dict:
             collars.append({"p": [i * dx, 15.0, z], "dir": [1.0, 0.0, 0.0], "step": 2})
             collars.append({"p": [i * dx, 7.5, z], "dir": [0.0, 1.0, 0.0], "step": 3})
 
-    # Add 15 cm Easy-Build High-Pole Support Piers (Left & Right, 51.0 cm clear span, MAX 2 STRAWS/JOINT!)
+    # Add 15 cm Easy-Build Support Piers (Left & Right, 51.0 cm clear span, MAX 2 STRAWS/JOINT + 4-Corner L-Cradle!)
     def _build_pier(mirror_x: bool = False) -> list[dict]:
         mx = (lambda x: 52.0 - x) if mirror_x else (lambda x: x)
-        # Coordinates [X_span, Y_vert, Z_width]; table = -15.0, top saddle center = -0.75
+        # Coordinates [X_span, Y_vert, Z_width]; table = -15.375 (straw bottom), top rail center = -0.75
+        # Inner vertical pole at x = +0.1 (right pier at x = +51.9 -> 51.05 cm face-to-face clear span!)
         pier_segs = []
         def add_p(a, b, step, kind):
             pier_segs.append({"p1": a, "p2": b, "step": step, "kind": kind, "r": 0.375})
 
         # Step 1: Two identical flat A-Frames (z = -5.5 Front & +5.5 Back)
-        # Every joint has max 2 straws: diagonal offsets to x=-4.5 on foot & y=-2.75 on vertical leg!
+        # Every joint has max 2 straws: diagonal offsets to x=-6.9 on foot & y=-2.75 on vertical leg!
         for z in (-5.5, 5.5):
-            add_p([mx(-3.5), -0.75, z], [mx(0.5), -0.75, z], 1, "frame_cap")      # 4.0 cm top cap
-            add_p([mx(-7.5), -15.0, z], [mx(0.5), -15.0, z], 1, "frame_foot")     # 8.0 cm bottom foot
-            add_p([mx(0.5), -15.0, z], [mx(0.5), -0.75, z], 1, "pole")            # 14.3 cm vertical pole
-            add_p([mx(-7.5), -15.0, z], [mx(-3.5), -0.75, z], 1, "pole")          # 14.8 cm sloped pole
-            add_p([mx(-4.5), -15.0, z], [mx(0.5), -2.75, z], 1, "frame_diag")     # 13.2 cm offset diag
+            add_p([mx(-4.9), -0.75, z], [mx(0.1), -0.75, z], 1, "frame_cap")      # 5.0 cm top cradle cap
+            add_p([mx(-11.9), -15.0, z], [mx(0.1), -15.0, z], 1, "frame_foot")    # 12.0 cm anti-tip bottom foot
+            add_p([mx(0.1), -15.0, z], [mx(0.1), -0.75, z], 1, "pole")            # 14.3 cm vertical pole
+            add_p([mx(-11.9), -15.0, z], [mx(-4.9), -0.75, z], 1, "pole")         # 15.9 cm sloped outer pole
+            add_p([mx(-6.9), -15.0, z], [mx(0.1), -2.75, z], 1, "frame_diag")     # 14.1 cm offset diag
 
-        # Step 2: Stand frames 11 cm apart with 2x 15.0 cm wide bottom feet + 2x 11.0 cm top bearing rails
-        for xf in (-6.5, -1.5):
-            add_p([mx(xf), -15.0, -7.5], [mx(xf), -15.0, 7.5], 2, "wide_foot")    # 15.0 cm anti-tip feet
-        for xt in (-3.0, -0.2):
-            add_p([mx(xt), -0.75, -5.5], [mx(xt), -0.75, 5.5], 2, "saddle")       # 11.0 cm bearing rails
+        # Step 2: Stand frames 11 cm apart with 2x 15.0 cm wide feet ON TOP of frame feet + 2x 10.2 cm flush top rails
+        for xf in (-10.5, -1.5):
+            add_p([mx(xf), -14.25, -7.5], [mx(xf), -14.25, 7.5], 2, "wide_foot")  # 15.0 cm anti-tip bars (underside stays flat!)
+        for xt in (-3.6, -0.8):
+            add_p([mx(xt), -0.75, -5.12], [mx(xt), -0.75, 5.12], 2, "saddle")     # 10.2 cm flush inner bearing rails
 
-        # Step 3: 1x offset cross-width sway diagonal (13.9 cm) + 2x outer top side guides (4.0 cm)
-        add_p([mx(0.5), -13.0, -5.5], [mx(0.5), -4.5, 5.5], 3, "sway_diag")       # 13.9 cm (max 2/joint!)
-        add_p([mx(-3.5), -0.05, -5.85], [mx(0.5), -0.05, -5.85], 3, "guide")
-        add_p([mx(-3.5), -0.05, 5.85], [mx(0.5), -0.05, 5.85], 3, "guide")
+        # Step 3: 1x offset cross-width sway diagonal (13.9 cm) + Horizontal L-Corner Cradle Borders (zero bridge glue!)
+        add_p([mx(0.1), -13.0, -5.5], [mx(0.1), -4.5, 5.5], 3, "sway_diag")       # 13.9 cm sway brace (max 2/joint)
+        add_p([mx(-4.9), -0.05, -5.90], [mx(0.1), -0.05, -5.90], 3, "guide")      # 5.0 cm front side border
+        add_p([mx(-4.9), -0.05, 5.90], [mx(0.1), -0.05, 5.90], 3, "guide")        # 5.0 cm back side border
+        add_p([mx(-4.35), -0.05, -5.52], [mx(-4.35), -0.05, -3.95], 3, "corner_stop") # 1.6 cm horizontal front L-stop
+        add_p([mx(-4.35), -0.05, 3.95], [mx(-4.35), -0.05, 5.52], 3, "corner_stop")   # 1.6 cm horizontal back L-stop (7.9 cm gate open!)
         return pier_segs
 
     return {
@@ -209,10 +212,10 @@ HTML_3D_GUIDE = """<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- MODE 3: 15 CM EASY-BUILD SUPPORT PIERS (3-STEP BUILD) -->
+    <!-- MODE 3: 15 CM EASY-BUILD SUPPORT PIERS (4-STEP BUILD + CORNER CLOSE-UP) -->
     <div id="pierControls" class="card" style="display:none;">
-      <h3>15 cm Easy Poles (Build 2 Identical, ~7–8 Straws Each)</h3>
-      <div class="joint-step-row" id="pierStepGrid"></div>
+      <h3>15 cm Easy Poles (L-Corner Anti-Slip Cradle, ~8–9 Straws/Pier)</h3>
+      <div class="step-grid" id="pierStepGrid"></div>
       <div class="btn-nav">
         <button onclick="prevPierStep()">&larr; Prev</button>
         <button class="primary" onclick="nextPierStep()">Next &rarr;</button>
@@ -343,10 +346,10 @@ const BRIDGE_STEPS = [
     badges: [["b-green", "FINAL AUDIT"], ["b-blue", "Free-Resting on 15 cm Poles"]],
     title: "Step 8: Weigh (< 150 g) & Rest Freely on Two 15 cm Straw Piers",
     bullets: [
-      "<b>Weigh Bridge ONLY:</b> Verify bridge mass <= 150.0 g (target ~82 g calibrated) BEFORE placing it on the two piers.",
-      "<b>51.0 cm Clear Span:</b> Stand the two easy <b>15 cm High-Pole Piers</b> (see <b>Tab 3</b>) on a flat table with their inner vertical poles <b>51.0 cm apart</b> (>= 50.0 cm guaranteed from table to top!).",
-      "<b>Rest Freely (ZERO Glue!):</b> Set the 3.5 cm bearing ends straight onto each pier's flat 2-rail top saddle (inside the 11 cm side guides—never glued or socketed!).",
-      "Roll the 500 g cart smoothly end-to-end while filming & reading deflection."
+      "<b>Weigh Bridge ONLY:</b> Verify bridge mass <= 150.0 g BEFORE placing it on the two piers.",
+      "<b>51.0 cm Clear Span:</b> Stand the two <b>15 cm Anti-Tip Piers</b> (<b>Tab 3</b>) on a flat table with their inner vertical poles <b>51.0 cm clear air gap</b> apart (&gt;= 50.0 cm guaranteed!).",
+      "<b>Drop Into L-Corner Cradle (ZERO Glue!):</b> Rest both 60° end-post heels + 3.5 cm bearing tails straight inside the 4 horizontal L-corner border stops—loose fit lifts cleanly off for weigh-in!",
+      "Roll the 500 g cart smoothly through the 8 cm open center gate while filming &amp; reading deflection."
     ]
   }
 ];
@@ -354,35 +357,46 @@ const BRIDGE_STEPS = [
 const PIER_STEPS = [
   {
     step: 1,
-    short: "1. Two A-Frames",
-    badges: [["b-blue", "BUILD FLAT ON TABLE"], ["b-green", "Max 2 Straws / Joint!"]],
-    title: "Pier Step 1: Glue 2 Flat Side A-Frames (15 cm High, 5 Cuts Each)",
+    short: "1. A-Frames",
+    badges: [["b-blue", "STACK FLAT ON WAX PAPER"], ["b-green", "Max 2 Straws / Joint!"]],
+    title: "Pier Step 1: Glue 2 Flat A-Frames Stacked (Identical Height!)",
     bullets: [
-      "Build 2 identical flat frames on wax paper: <b>4.0 cm</b> top cap + <b>8.0 cm</b> bottom foot + <b>14.3 cm</b> vertical pole + <b>14.8 cm</b> sloped outer pole.",
-      "Glue <b>1× 13.2 cm offset diagonal</b> from <b>x=-4.5</b> on the foot up to <b>2 cm below the top</b> on the vertical pole—notice EVERY joint has at most <b>2 straws</b>!",
-      "At 15 cm height, your 7.5 mm straw holds 3.3 kg/leg, so zero mid-height ring is needed."
+      "Cut per A-frame: <b>5.0 cm</b> top cap + <b>12.0 cm</b> bottom foot + <b>14.3 cm</b> vertical pole + <b>15.9 cm</b> sloped outer pole + <b>14.1 cm</b> offset diagonal (x=-6.9 up to 2 cm below top).",
+      "<b>Corner Method:</b> Scuff contact zones with <b>140-grit</b> sandpaper, cut shallow <b>U-notches / matching bevels</b>, hold flat on wax paper, and glue front &amp; back pockets with neat low-temp hot glue beads.",
+      "<b>Anti-Wobble Trick:</b> Tape wax paper over A-Frame #1 and glue A-Frame #2 directly on top so all 4 legs match identically!"
     ]
   },
   {
     step: 2,
-    short: "2. Connect 11 cm",
-    badges: [["b-blue", "STAND UPRIGHT"], ["b-green", "15 cm Wide Anti-Tip Base"]],
-    title: "Pier Step 2: Join Both Frames with 15 cm Bottom Feet & 11 cm Top Rails",
+    short: "2. Base & Top",
+    badges: [["b-blue", "FLAT FEET & TOP"], ["b-green", "15 cm Wide Anti-Tip Base"]],
+    title: "Pier Step 2: Join 11 cm Apart (Keep Both Table & Top Faces Flat!)",
     bullets: [
       "Stand both A-frames upright <b>11.0 cm apart</b>.",
-      "Glue <b>2× 15.0 cm bottom foot cross-bars</b> across the feet at <b>x=-6.5</b> and <b>x=-1.5 cm</b> (let them stick out <b>2.0 cm</b> front & back for a rock-solid 15 cm wide base—max 2 straws/joint!).",
-      "Glue <b>2× 11.0 cm top bearing rails</b> across the top at <b>x=-3.0</b> and <b>x=-0.2 cm</b> right where the bridge ends will sit."
+      "<b>Bottom Feet:</b> Glue <b>2× 15.0 cm</b> anti-tip cross-bars <b>ON TOP</b> of the A-frame feet (x=-10.5 &amp; -1.5, +2 cm overhang front/back)—this keeps the underside <b>100% flat on the table</b> so it never rocks!",
+      "<b>Flush Top Rails:</b> U-notch and glue <b>2× 10.2 cm</b> bearing rails <b>between</b> the A-frame top caps (not sticking above!) so the bridge lands on a dead-level top platform."
     ]
   },
   {
     step: 3,
-    short: "3. Lock & Cradle",
-    badges: [["b-green", "READY TO TEST"], ["b-amber", "~7–8 Straws Total / Pier"]],
-    title: "Pier Step 3: Add 1 Cross Sway Brace + Top Guides (Bridge Rests Freely)",
+    short: "3. L-Borders",
+    badges: [["b-green", "DROP-IN CRADLE"], ["b-amber", "8 cm Center Gate Open"]],
+    title: "Pier Step 3: Cross Brace + Horizontal L-Corner Anti-Slip Borders",
     bullets: [
-      "Add just <b>1× 13.9 cm offset cross-brace</b> diagonally between the two inner vertical poles (e.g. y=-13.0 front up to y=-4.5 back—still strictly 2 straws per joint!).",
-      "Add <b>2× 4.0 cm outer side-guide rails</b> at z = ±5.85 cm on the pier ONLY so the 10.0 cm bridge rests loosely inside with zero glue or sockets.",
-      "Build 2 identical 15 cm piers (total ~7–8 straws each, zero splices) spaced <b>51.0 cm clear gap</b> apart!"
+      "Glue <b>1× 13.9 cm</b> cross sway diagonal between the two inner vertical poles (y=-13.0 front to y=-4.5 back—max 2 straws/joint!).",
+      "Dry-fit your bridge + a <b>1.5 mm folded paper spacer</b> around the ends so it never pinches.",
+      "Glue <b>2× 5.0 cm side borders</b> flat along the outer top seams + <b>2× 1.6 cm outer corner end-stops</b> horizontally behind ONLY the two chords—forming locked <b>L-corner pockets</b> with an <b>8.0 cm open gate</b> for the 500 g cart!"
+    ]
+  },
+  {
+    step: 4,
+    short: "4. Corner Zoom",
+    badges: [["b-blue", "CLOSE-UP: ONE TOP CORNER"], ["b-green", "Zero Glue to Bridge!"]],
+    title: "Corner Connection Close-Up: How the Flat L-Pocket Glues Together",
+    bullets: [
+      "<b>Top Cap + Bearing Rail:</b> U-notched <b>10.2 cm</b> rung sits flush inside the <b>5.0 cm</b> top cap, bonded on sanded plastic with orange hot-glue fillets (flat top!).",
+      "<b>Side Border (5.0 cm):</b> Lies flat horizontally along the outer top edge—<b>glue on OUTER seam only</b> (keep inside face smooth!).",
+      "<b>Corner Stop (1.6 cm):</b> Lies flat horizontally against the outer end &amp; butts tight into the side border (<b>L-joint</b>). Never glue vertical pegs—horizontal L-joints have ~5x more glue area!"
     ]
   }
 ];
@@ -653,7 +667,7 @@ function renderBridgeMode() {
     addBox(traces, -3.0, 55.0, -4.55, 4.55, 0.35, 0.62, "#f59e0b", bridgeStep === 7 ? 0.92 : 0.75);
   }
 
-  // Step 8: Two 15 cm Easy-Build Straw Support Piers (51.0 cm clear span!) + Tabletop + 500 g Cart
+  // Step 8: Two 15 cm Easy-Build Straw Support Piers (51.05 cm clear span!) + Tabletop + 500 g Cart
   if (bridgeStep === 8) {
     [K_DATA.piers_left, K_DATA.piers_right].forEach((pier) => {
       pier.forEach((s) => {
@@ -661,20 +675,20 @@ function renderBridgeMode() {
                 : s.kind === "pole" ? "#0f766e"
                 : s.kind === "frame_diag" || s.kind === "sway_diag" ? "#f97316"
                 : s.kind === "wide_foot" ? "#0284c7"
-                : s.kind === "guide" ? "#16a34a"
+                : (s.kind === "guide" || s.kind === "corner_stop") ? "#16a34a"
                 : "#d97706";
         addCylinder(traces, toP(s.p1), toP(s.p2), s.r, c, 0.95, 8);
       });
     });
     // Tabletop slab below the 15 cm piers + 500 g moving cart at mid-span
-    addBox(traces, -11.0, 63.0, -11.0, 11.0, -16.2, -15.38, "#cbd5e1", 0.55);
+    addBox(traces, -14.5, 66.5, -11.0, 11.0, -16.2, -15.38, "#cbd5e1", 0.55);
     addBox(traces, 22.0, 30.0, -3.0, 3.0, 0.70, 4.2, "#1e293b", 0.95);
   }
 
   const layout = {
     margin: { l: 0, r: 0, t: 10, b: 0 },
     scene: {
-      xaxis: { title: "Span X (cm)", range: [-11, 63] },
+      xaxis: { title: "Span X (cm)", range: [-15, 67] },
       yaxis: { title: "Width Z (cm)", range: [-11, 11] },
       zaxis: { title: "Height Y (cm)", range: bridgeStep === 8 ? [-17, 19] : [-2, 20] },
       aspectmode: "data",
@@ -822,59 +836,108 @@ function renderJointMode() {
     `<span><i class="dot" style="background:#f59e0b;"></i>Glue bead / deck</span>`;
 }
 
-// ---------- Render Mode 3: 15 cm Easy-Build Support Pier (Steps 1..3, Max 2 Straws/Joint!) ----------
+// ---------- Render Mode 3: 15 cm Support Pier (Steps 1..3 Full + Step 4 Zoomed L-Corner Joint!) ----------
 function renderPierMode() {
   const traces = [];
-  // Table surface outline at y = -15.0
-  addBox(traces, -9.5, 3.5, -10.0, 10.0, -15.85, -15.38, "#e2e8f0", 0.65);
+  let layout;
 
-  K_DATA.piers_left.forEach((s) => {
-    if (s.step > pierStep) return;
-    const isCurrent = s.step === pierStep;
-    const col = isCurrent
-      ? (s.kind === "pole" || s.kind === "frame_cap" || s.kind === "frame_foot" ? "#ef4444"
-         : s.kind === "frame_diag" || s.kind === "sway_diag" ? "#f97316"
-         : s.kind === "wide_foot" ? "#0284c7"
-         : s.kind === "guide" ? "#16a34a"
-         : "#d97706")
-      : "#94a3b8";
-    addCylinder(traces, toP(s.p1), toP(s.p2), s.r, col, isCurrent ? 1.0 : 0.72, 12);
-  });
+  if (pierStep < 4) {
+    // Table surface outline below -15.0 (bottom of straws = -15.375)
+    addBox(traces, -14.0, 3.5, -10.0, 10.0, -15.85, -15.38, "#e2e8f0", 0.65);
 
-  // In Step 3, render ghost outline of left end of K-Truss Bridge resting freely on saddle!
-  if (pierStep === 3) {
-    K_DATA.segments.forEach((seg) => {
-      if (seg.p1[0] > 9.5 && seg.p2[0] > 9.5) return;
-      const p1 = [Math.min(seg.p1[0], 6.5), seg.p1[1], seg.p1[2]];
-      const p2 = [Math.min(seg.p2[0], 6.5), seg.p2[1], seg.p2[2]];
-      if (Math.hypot(p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2]) > 0.2) {
-        addCylinder(traces, toP(p1), toP(p2), 0.36, "#38bdf8", 0.35, 8);
-      }
+    K_DATA.piers_left.forEach((s) => {
+      if (s.step > pierStep) return;
+      const isCurrent = s.step === pierStep;
+      const col = isCurrent
+        ? (s.kind === "pole" || s.kind === "frame_cap" || s.kind === "frame_foot" ? "#ef4444"
+           : s.kind === "frame_diag" || s.kind === "sway_diag" ? "#f97316"
+           : s.kind === "wide_foot" ? "#0284c7"
+           : s.kind === "guide" ? "#16a34a"
+           : s.kind === "corner_stop" ? "#22c55e"
+           : "#d97706")
+        : "#94a3b8";
+      addCylinder(traces, toP(s.p1), toP(s.p2), s.r, col, isCurrent ? 1.0 : 0.72, 12);
     });
-  }
 
-  const layout = {
-    margin: { l: 0, r: 0, t: 10, b: 0 },
-    scene: {
-      xaxis: { title: "Span X (cm)", range: [-10.0, 7.5] },
-      yaxis: { title: "Width Z (cm)", range: [-10.5, 10.5] },
-      zaxis: { title: "Height Y (cm)", range: [-16.5, 9.0] },
-      aspectmode: "data",
-      camera: { eye: { x: 1.85, y: -2.05, z: 0.95 }, center: { x: 0.0, y: 0.0, z: -0.02 } }
-    },
-    uirevision: "pier_mode_15"
-  };
+    // In Step 3, render ghost outline of left end of K-Truss Bridge resting freely inside L-corner cradle!
+    if (pierStep === 3) {
+      K_DATA.segments.forEach((seg) => {
+        if (seg.p1[0] > 9.5 && seg.p2[0] > 9.5) return;
+        const p1 = [Math.min(seg.p1[0], 6.5), seg.p1[1], seg.p1[2]];
+        const p2 = [Math.min(seg.p2[0], 6.5), seg.p2[1], seg.p2[2]];
+        if (Math.hypot(p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2]) > 0.2) {
+          addCylinder(traces, toP(p1), toP(p2), 0.36, "#38bdf8", 0.35, 8);
+        }
+      });
+    }
+
+    layout = {
+      margin: { l: 0, r: 0, t: 10, b: 0 },
+      scene: {
+        xaxis: { title: "Span X (cm)", range: [-14.0, 7.5] },
+        yaxis: { title: "Width Z (cm)", range: [-10.5, 10.5] },
+        zaxis: { title: "Height Y (cm)", range: [-16.5, 9.0] },
+        aspectmode: "data",
+        camera: { eye: { x: 1.85, y: -2.05, z: 0.95 }, center: { x: 0.0, y: 0.0, z: -0.02 } }
+      },
+      uirevision: "pier_mode_15_full"
+    };
+  } else {
+    // Step 4: Zoomed-in 3D Close-Up of ONE Outer Top Corner (Back corner z=+5.5, x=-4.9..0.1)
+    addCylinder(traces, toP([0.1, -4.8, 5.5]), toP([0.1, -0.75, 5.5]), 0.375, "#475569", 1.0, 14);
+    addCylinder(traces, toP([-6.89, -4.8, 5.5]), toP([-4.9, -0.75, 5.5]), 0.375, "#dc2626", 1.0, 14);
+    addCylinder(traces, toP([-4.9, -0.75, 5.5]), toP([0.1, -0.75, 5.5]), 0.375, "#0284c7", 1.0, 16);
+    addCylinder(traces, toP([-3.6, -0.75, 1.8]), toP([-3.6, -0.75, 5.12]), 0.375, "#d97706", 1.0, 14);
+    addCylinder(traces, toP([-0.8, -0.75, 1.8]), toP([-0.8, -0.75, 5.12]), 0.375, "#d97706", 1.0, 14);
+
+    // Horizontal L-Corner Cradle Borders (Side border z=5.90 + End-stop z=3.95..5.52)
+    addCylinder(traces, toP([-4.9, -0.05, 5.90]), toP([0.1, -0.05, 5.90]), 0.375, "#16a34a", 1.0, 16);
+    addCylinder(traces, toP([-4.35, -0.05, 3.95]), toP([-4.35, -0.05, 5.52]), 0.375, "#22c55e", 1.0, 16);
+
+    // Orange Low-Temp Hot-Glue Fillet Beads (corner pockets + flush rungs + OUTER border seams only!)
+    [
+      [0.1, -1.12, 5.12], [0.1, -1.12, 5.88], [-4.9, -1.12, 5.12], [-4.9, -1.12, 5.88],
+      [-3.6, -0.75, 5.12], [-0.8, -0.75, 5.12],
+      [-4.2, -0.38, 6.18], [-2.4, -0.38, 6.18], [-0.6, -0.38, 6.18],
+      [-4.35, -0.40, 4.75], [-4.68, -0.05, 5.52]
+    ].forEach((pt) => addGlueBead(traces, toP(pt), 9));
+
+    // Temporary 1.5 mm Folded Paper Spacer Shims (pull out after glue cools!)
+    addBox(traces, -3.5, 0.2, 5.38, 5.52, -0.35, 0.35, "#fde047", 0.72);
+    addBox(traces, -3.97, -3.82, 4.45, 5.38, -0.35, 0.35, "#fde047", 0.72);
+
+    // Ghost Blue Bridge Corner resting loosely inside L-Cradle (3.5 cm tail + 60 deg post + cross-beam)
+    addCylinder(traces, toP([-3.5, 0.0, 5.0]), toP([1.8, 0.0, 5.0]), 0.375, "#38bdf8", 0.42, 12);
+    addCylinder(traces, toP([0.0, 0.0, 5.0]), toP([1.3, 2.25, 5.0]), 0.375, "#38bdf8", 0.42, 12);
+    addCylinder(traces, toP([0.0, 0.0, 1.8]), toP([0.0, 0.0, 5.0]), 0.375, "#38bdf8", 0.35, 10);
+
+    layout = {
+      margin: { l: 0, r: 0, t: 10, b: 0 },
+      scene: {
+        xaxis: { title: "Span X (cm)", range: [-7.2, 2.2] },
+        yaxis: { title: "Width Z (cm)", range: [1.5, 7.6] },
+        zaxis: { title: "Height Y (cm)", range: [-5.2, 2.6] },
+        aspectmode: "data",
+        camera: { eye: { x: -1.45, y: 1.65, z: 1.20 }, center: { x: 0.0, y: 0.0, z: -0.02 } }
+      },
+      uirevision: "pier_mode_15_zoom"
+    };
+  }
   Plotly.react("view3d", traces, layout, { responsive: true });
 
   const st = PIER_STEPS[pierStep - 1];
   document.getElementById("instrBadges").innerHTML = st.badges.map(([cls, txt]) => `<span class="badge ${cls}">${txt}</span>`).join("");
   document.getElementById("instrTitle").textContent = st.title;
   document.getElementById("instrBody").innerHTML = "<ul>" + st.bullets.map(b => `<li>${b}</li>`).join("") + "</ul>";
-  document.getElementById("legendBox").innerHTML =
-    `<span><i class="dot" style="background:#ef4444;"></i>Side A-Frames</span>` +
-    `<span><i class="dot" style="background:#f97316;"></i>Offset Diagonals (2/joint)</span>` +
-    `<span><i class="dot" style="background:#0284c7;"></i>15 cm Feet & Saddle</span>` +
-    `<span><i class="dot" style="background:#16a34a;"></i>Free Side Guides</span>`;
+  document.getElementById("legendBox").innerHTML = pierStep < 4
+    ? `<span><i class="dot" style="background:#ef4444;"></i>Side A-Frames</span>` +
+      `<span><i class="dot" style="background:#f97316;"></i>Offset Diagonals (2/joint)</span>` +
+      `<span><i class="dot" style="background:#0284c7;"></i>15 cm Feet & Saddle</span>` +
+      `<span><i class="dot" style="background:#16a34a;"></i>L-Corner Borders</span>`
+    : `<span><i class="dot" style="background:#0284c7;"></i>Top Cap & Bearing Rails</span>` +
+      `<span><i class="dot" style="background:#16a34a;"></i>Side & End L-Borders</span>` +
+      `<span><i class="dot" style="background:#f59e0b;"></i>Hot-Glue Fillets (Outer!)</span>` +
+      `<span><i class="dot" style="background:#fde047;"></i>1.5 mm Paper Shim</span>`;
 }
 
 // ---------- UI Wiring ----------
@@ -929,7 +992,7 @@ function nextBridgeStep() { bridgeStep = Math.min(8, bridgeStep + 1); syncUI(); 
 function prevJointStep() { jointStep = Math.max(1, jointStep - 1); syncUI(); }
 function nextJointStep() { jointStep = Math.min(3, jointStep + 1); syncUI(); }
 function prevPierStep() { pierStep = Math.max(1, pierStep - 1); syncUI(); }
-function nextPierStep() { pierStep = Math.min(3, pierStep + 1); syncUI(); }
+function nextPierStep() { pierStep = Math.min(4, pierStep + 1); syncUI(); }
 
 function syncUI() {
   Array.from(bridgeGrid.children).forEach((b, i) => b.classList.toggle("active", i + 1 === bridgeStep));
@@ -1088,113 +1151,303 @@ def make_all_joints_3step_chart(out_path: Path) -> None:
 
 
 def make_high_pole_piers_chart(out_path: Path) -> None:
-    """Create a crisp visual blueprint + cut list for the 2x 15 cm Easy-Build Straw Support Piers (max 2 straws/joint!)."""
-    fig = plt.figure(figsize=(14.0, 8.2), dpi=175)
+    """Create a crisp visual blueprint + cut list for the 2x 15 cm Easy-Build Straw Support Piers."""
+    fig = plt.figure(figsize=(14.0, 8.2), dpi=180)
     fig.patch.set_facecolor("#ffffff")
     fig.suptitle(
-        "ENGR002 Easy-Build 15 cm Support Piers — Max 2 Straws per Joint (~7-8 Straws/Pier, Zero Glue to Bridge)",
-        fontsize=13.5,
+        "ENGR002 Easy-Build 15 cm Support Piers — 12 cm Base + L-Corner Anti-Slip Cradle (Zero Glue to Bridge)",
+        fontsize=13.2,
         fontweight="bold",
         y=0.97,
     )
     gs = fig.add_gridspec(2, 2, hspace=0.28, wspace=0.22, height_ratios=[1.2, 1.0])
 
-    # Panel 1 (Top Left): Side View of Bridge resting freely on two 15 cm Piers
+    # Panel 1 (Top Left): Side View of Bridge resting freely on two 15 cm Piers (51.05 cm clear air gap)
     ax1 = fig.add_subplot(gs[0, 0])
     ax1.axhline(-15.0, color="#334155", lw=2.5)
-    ax1.fill_between([-12, 64], [-16.5, -16.5], [-15.0, -15.0], color="#e2e8f0")
+    ax1.fill_between([-15, 67], [-16.6, -16.6], [-15.0, -15.0], color="#e2e8f0")
     dx = 52.0 / 6.0
     xs = [i * dx for i in range(7)]
-    ax1.plot([-3.0, 55.0], [0.0, 0.0], color="#0284c7", lw=3.2)
+    ax1.plot([-3.5, 55.5], [0.0, 0.0], color="#0284c7", lw=3.2)
     ax1.plot([xs[1], xs[5]], [15.0, 15.0], color="#dc2626", lw=3.0)
     ax1.plot([0.0, xs[1]], [0.0, 15.0], color="#dc2626", lw=2.6)
     ax1.plot([52.0, xs[5]], [0.0, 15.0], color="#dc2626", lw=2.6)
     for i in range(1, 6):
         ax1.plot([xs[i], xs[i]], [0.0, 15.0], color="#2563eb", lw=1.8)
-    for p_in, p_top_out, p_bot_out, p_d in [(0.5, -3.5, -7.5, -4.5), (51.5, 55.5, 59.5, 56.5)]:
+    for p_in, p_top_out, p_bot_out, p_d, stop_x in [
+        (0.1, -4.9, -11.9, -6.9, -4.35),
+        (51.9, 56.9, 63.9, 58.9, 56.35),
+    ]:
         ax1.plot([p_bot_out, p_in], [-15.0, -15.0], color="#475569", lw=2.8)
         ax1.plot([p_top_out, p_in], [-0.75, -0.75], color="#d97706", lw=3.2)
         ax1.plot([p_in, p_in], [-15.0, -0.75], color="#0f766e", lw=2.8)
         ax1.plot([p_bot_out, p_top_out], [-15.0, -0.75], color="#dc2626", lw=2.8)
         ax1.plot([p_d, p_in], [-15.0, -2.75], color="#f97316", lw=2.4)
-    ax1.annotate("", xy=(51.5, -10.8), xytext=(0.5, -10.8),
+        # Green L-border + outer corner stop silhouette
+        ax1.plot([p_top_out, p_in], [-0.05, -0.05], color="#16a34a", lw=2.6)
+        ax1.add_patch(Circle((stop_x, 0.0), 0.42, fc="#22c55e", ec="#15803d", lw=1.0, zorder=5))
+    ax1.annotate("", xy=(51.9, -10.8), xytext=(0.1, -10.8),
                  arrowprops=dict(arrowstyle="<->", color="#15803d", lw=2.0))
-    ax1.text(26.0, -9.8, "51.0 cm CLEAR AIR GAP\n(>= 50.0 cm everywhere from table to top!)",
-             ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#15803d",
+    ax1.text(26.0, -9.8, "51.0+ cm CLEAR AIR GAP\n(>= 50.0 cm everywhere + heels over poles!)",
+             ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#15803d",
              bbox=dict(boxstyle="round,pad=0.25", fc="#dcfce7", ec="#16a34a"))
-    ax1.annotate("", xy=(-9.6, -0.75), xytext=(-9.6, -15.0),
+    ax1.annotate("", xy=(-13.2, -0.75), xytext=(-13.2, -15.0),
                  arrowprops=dict(arrowstyle="<->", color="#0f172a", lw=1.6))
-    ax1.text(-10.4, -7.9, "15 cm\nHigh", ha="right", va="center", fontsize=8.5, fontweight="bold")
-    ax1.set_title("1. Side View: Two Flat A-Frames Connected Simply (15 cm High)", fontsize=10.5, fontweight="bold")
-    ax1.set_xlim(-14.5, 63.5)
+    ax1.text(-13.8, -7.9, "15 cm\nHigh", ha="right", va="center", fontsize=8.3, fontweight="bold")
+    ax1.set_title("1. Side View: 12 cm Base + End Heels Sit Straight Over Poles", fontsize=10.3, fontweight="bold")
+    ax1.set_xlim(-17.8, 67.0)
     ax1.set_ylim(-18.0, 17.5)
     ax1.set_aspect("equal")
     ax1.axis("off")
 
-    # Panel 2 (Top Right): Front View showing wide 15 cm base & max 2-straw joints
+    # Panel 2 (Top Right): Front View showing wide 15 cm base + open 8 cm gate + side guides
     ax2 = fig.add_subplot(gs[0, 1])
     ax2.axhline(-15.0, color="#334155", lw=2.5)
     ax2.fill_between([-11, 11], [-16.5, -16.5], [-15.0, -15.0], color="#e2e8f0")
     ax2.add_patch(Rectangle((-5.0, 0.0), 10.0, 15.0, fc="#dbeafe", ec="#2563eb", lw=1.6, alpha=0.55))
-    ax2.text(0.0, 7.5, "Bridge End View\n(10.0 cm wide)\nRESTS FREELY", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#1e40af")
-    ax2.plot([-5.85, -5.85], [-0.75, 0.45], color="#16a34a", lw=3.2)
-    ax2.plot([5.85, 5.85], [-0.75, 0.45], color="#16a34a", lw=3.2)
-    ax2.text(0.0, 1.35, "2x 11 cm Top Rails + Side Guides (NO glue/sockets!)", ha="center", va="bottom",
-             fontsize=7.6, fontweight="bold", color="#15803d",
+    ax2.text(0.0, 7.6, "Bridge End (10.0 cm c/c)\nRESTS FREELY IN L-POCKET", ha="center", va="center",
+             fontsize=8.3, fontweight="bold", color="#1e40af")
+    ax2.plot([-5.90, -5.90], [-0.55, 0.38], color="#16a34a", lw=3.6)
+    ax2.plot([5.90, 5.90], [-0.55, 0.38], color="#16a34a", lw=3.6)
+    ax2.plot([-5.52, -3.95], [0.05, 0.05], color="#22c55e", lw=3.6)
+    ax2.plot([3.95, 5.52], [0.05, 0.05], color="#22c55e", lw=3.6)
+    ax2.text(0.0, 1.45, "Side Borders + Corner Stops (8 cm center open for 500g cart!)", ha="center", va="bottom",
+             fontsize=7.5, fontweight="bold", color="#15803d",
              bbox=dict(boxstyle="round,pad=0.18", fc="#f0fdf4", ec="#16a34a", lw=0.8, alpha=0.92))
-    # Front/Back upright A-frames at z = +-5.5, wide 15.0 cm bottom foot (-7.5..+7.5)
-    ax2.plot([-7.5, 7.5], [-15.0, -15.0], color="#0284c7", lw=3.6)
-    ax2.plot([-5.5, 5.5], [-0.75, -0.75], color="#d97706", lw=3.4)
+    ax2.plot([-7.5, 7.5], [-14.25, -14.25], color="#0284c7", lw=3.6)
+    ax2.plot([-5.12, 5.12], [-0.75, -0.75], color="#d97706", lw=3.4)
     ax2.plot([-5.5, -5.5], [-15.0, -0.75], color="#dc2626", lw=3.2)
     ax2.plot([5.5, 5.5], [-15.0, -0.75], color="#dc2626", lw=3.2)
     ax2.plot([-5.5, 5.5], [-13.0, -4.5], color="#f97316", lw=2.6)
     ax2.annotate("", xy=(7.5, -16.1), xytext=(-7.5, -16.1),
                  arrowprops=dict(arrowstyle="<->", color="#0f172a", lw=1.6))
-    ax2.text(0.0, -17.1, "15.0 cm Wide Anti-Tip Foot (+2 cm overhang each side)", ha="center", va="top", fontsize=8.2, fontweight="bold")
-    ax2.set_title("2. Front View: Offset Cross-Brace = Max 2 Straws at Every Joint!", fontsize=10.5, fontweight="bold")
+    ax2.text(0.0, -17.1, "15.0 cm Wide Anti-Tip Bars (Glued ON TOP of Flat Feet!)", ha="center", va="top", fontsize=8.0, fontweight="bold")
+    ax2.set_title("2. Front View: Offset Sway Brace + Flat Foot + L-Cradle Top", fontsize=10.3, fontweight="bold")
     ax2.set_xlim(-11.5, 11.5)
     ax2.set_ylim(-19.5, 17.0)
     ax2.set_aspect("equal")
     ax2.axis("off")
 
-    # Panel 3 (Bottom Left): Super Simple Cut List per 15 cm Pier
+    # Panel 3 (Bottom Left): Cut List per 15 cm Pier (~8-9 Straws of 23-25 cm)
     ax3 = fig.add_subplot(gs[1, 0])
     cut_txt = (
-        "EASY CUT LIST PER 15 CM PIER (~7-8 Straws of 25 cm Each!)\n"
-        "Max 2 straws per joint • Zero mid-ring • Zero splices\n\n"
-        "• Step 1 (Build 2 Flat Side A-Frames):\n"
-        "    2× 14.3 cm vertical poles   |  2× 14.8 cm outer sloped poles\n"
-        "    2×  4.0 cm top caps         |  2×  8.0 cm bottom feet\n"
-        "    2× 13.2 cm offset diagonals (x=-4.5 up to 2 cm below top)\n"
-        "• Step 2 (Connect 11 cm Apart):\n"
-        "    2× 15.0 cm wide bottom feet |  2× 11.0 cm top bearing rails\n"
-        "• Step 3 (Sway Brace + Side Guides):\n"
-        "    1× 13.9 cm cross diagonal   |  2×  4.0 cm top side guides"
+        "CUT LIST PER 15 CM PIER (~8-9 Straws of 23-25 cm Each!)\n"
+        "Max 2 straws per joint • Zero splices • L-Corner Pocket\n\n"
+        "• Step 1 (Build 2 Stacked Flat Side A-Frames):\n"
+        "    2× 14.3 cm vertical poles   |  2× 15.9 cm outer sloped poles\n"
+        "    2×  5.0 cm top cradle caps  |  2× 12.0 cm anti-tip bottom feet\n"
+        "    2× 14.1 cm offset diagonals (x=-6.9 up to 2 cm below top)\n"
+        "• Step 2 (Connect 11 cm Apart — Both Surfaces Flat):\n"
+        "    2× 15.0 cm wide cross-bars  |  2× 10.2 cm flush top rungs\n"
+        "• Step 3 (Sway Brace + Horizontal L-Corner Cradle):\n"
+        "    1× 13.9 cm cross diagonal   |  2×  5.0 cm side borders\n"
+        "    2×  1.6 cm corner stops (leave 7.9 cm gate open!)"
     )
-    ax3.text(0.03, 0.92, cut_txt, va="top", fontsize=9.1, family="monospace",
-             bbox=dict(boxstyle="round,pad=0.5", fc="#f8fafc", ec="#94a3b8", lw=1.3))
-    ax3.set_title("3. Cut List (~7-8 Straws/Pier, Half as Many Pieces!)", fontsize=10.5, fontweight="bold")
+    ax3.text(0.02, 0.94, cut_txt, va="top", fontsize=8.5, family="monospace",
+             bbox=dict(boxstyle="round,pad=0.45", fc="#f8fafc", ec="#94a3b8", lw=1.3))
+    ax3.set_title("3. Cut List (~8-9 Straws/Pier, Zero Splices Needed!)", fontsize=10.3, fontweight="bold")
     ax3.axis("off")
 
-    # Panel 4 (Bottom Right): Why 15 cm Easy Build Works + Rules Check
+    # Panel 4 (Bottom Right): Why Upgraded 12 cm Base + L-Cradle Wins
     ax4 = fig.add_subplot(gs[1, 1])
     rules_txt = (
-        "WHY THIS 15 CM DESIGN IS FASTER, STRONGER & RULE-SAFE:\n\n"
-        "1. NO SUPPORT HEIGHT RULE IN ENGR002 BRIEF:\n"
-        "   The syllabus/PDF requires >= 50 cm clear span & free-resting—NOT 20 cm\n"
-        "   supports. At 15 cm, your 7.5 mm straw holds ~3.3 kg/leg (11x margin!).\n\n"
-        "2. OFFSET JOINTS = MAX 2 STRAWS MEETING ANYWHERE:\n"
-        "   Diagonals & cross-bars land 1.5–3 cm away from corners—no messy piles!\n\n"
-        "3. KEEP INNER VERTICAL POLES 51.0 CM APART:\n"
-        "   Guaranteed >= 50.0 cm gap; bridge lifts straight off to weigh <= 150 g."
+        "WHY THIS UPGRADED STAND WORKS FOR THE EXAM:\n\n"
+        "1. SUPPORTS END HINGES + 3.5 CM SHOE TAILS CLEANLY:\n"
+        "   5.0 cm top cradle puts your 60° end-post corners directly over\n"
+        "   the vertical poles while keeping a >= 51.0 cm clear air gap.\n\n"
+        "2. 12 x 15 CM FOOT + FLAT TABLE CONTACT = NO TIPPING:\n"
+        "   Gluing 15 cm cross-bars ON TOP of A-frame feet keeps table contact\n"
+        "   flat; stacked wax-paper glue-up makes all 4 legs identical height.\n\n"
+        "3. HORIZONTAL L-CORNER BORDERS STOP ALL SLIPPING:\n"
+        "   Leave 1–2 mm paper-shim gap + open 8 cm gate; bridge lifts free!"
     )
-    ax4.text(0.03, 0.92, rules_txt, va="top", fontsize=9.0,
-             bbox=dict(boxstyle="round,pad=0.5", fc="#ecfdf5", ec="#16a34a", lw=1.3))
-    ax4.set_title("4. Why 15 cm + Max-2-Per-Joint Wins", fontsize=10.5, fontweight="bold")
+    ax4.text(0.02, 0.94, rules_txt, va="top", fontsize=8.8,
+             bbox=dict(boxstyle="round,pad=0.48", fc="#ecfdf5", ec="#16a34a", lw=1.3))
+    ax4.set_title("4. Trim Extra 4.5 -> 3.5 cm Overhang? Yes (Keep 3.5 cm Both Ends!)", fontsize=10.3, fontweight="bold")
     ax4.axis("off")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, bbox_inches="tight", dpi=175)
+    fig.savefig(out_path, bbox_inches="tight", dpi=180)
+    plt.close(fig)
+
+
+def make_stand_corners_cradle_chart(out_path: Path) -> None:
+    """Create a 4-panel close-up fabrication chart showing HOW to connect every corner on the 15 cm stands & L-cradle."""
+    fig = plt.figure(figsize=(14.5, 9.8), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+    fig.suptitle(
+        "Visual Corner Guide: How to Connect Every Joint on Your 15 cm Stands & L-Corner Cradle",
+        fontsize=13.8,
+        fontweight="bold",
+        y=0.975,
+    )
+    gs = fig.add_gridspec(2, 2, hspace=0.30, wspace=0.20, height_ratios=[1.0, 1.15])
+
+    # ---- Panel 1 (Top Left): A-Frame Corner Techniques (U-Notch + Sand + Stacked Flat) ----
+    ax1 = fig.add_subplot(gs[0, 0])
+    # Sub-panel A: 90 deg corner
+    ax1.add_patch(FancyBboxPatch((0.2, 1.5), 4.5, 4.6, boxstyle="round,pad=0.1", fc="#f8fafc", ec="#94a3b8", lw=1.2))
+    ax1.add_patch(Rectangle((0.6, 4.7), 3.6, 0.72, fc="#bae6fd", ec="#0284c7", lw=1.6))
+    ax1.add_patch(Rectangle((2.8, 1.85), 0.72, 2.85, fc="#fecaca", ec="#dc2626", lw=1.6))
+    ax1.add_patch(Rectangle((2.55, 4.68), 1.2, 0.16, fc="#fde047", ec="#ca8a04", lw=0.8, hatch="///"))
+    ax1.add_patch(Circle((2.70, 4.55), 0.21, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax1.add_patch(Circle((3.62, 4.55), 0.21, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax1.text(2.45, 5.75, "A. 90° Pole-to-Cap Corner", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#0f172a")
+    ax1.text(1.55, 3.0, "1. Sand 140-grit\n2. 3 mm U-notch\n3. 2 hot-glue beads", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#334155")
+
+    # Sub-panel B: Sloped leg bevel + Offset diag
+    ax1.add_patch(FancyBboxPatch((5.1, 1.5), 4.7, 4.6, boxstyle="round,pad=0.1", fc="#f8fafc", ec="#94a3b8", lw=1.2))
+    ax1.add_patch(Rectangle((5.4, 2.1), 4.1, 0.70, fc="#cbd5e1", ec="#475569", lw=1.6))
+    ax1.add_patch(Polygon([(5.75, 2.80), (6.52, 2.80), (7.65, 5.4), (6.92, 5.4)], fc="#fecaca", ec="#dc2626", lw=1.5))
+    ax1.add_patch(Polygon([(7.65, 2.80), (8.35, 2.80), (9.35, 5.0), (8.65, 5.0)], fc="#fed7aa", ec="#ea580c", lw=1.5))
+    ax1.add_patch(Circle((5.72, 2.88), 0.18, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax1.add_patch(Circle((6.56, 2.88), 0.18, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax1.add_patch(Circle((7.62, 2.88), 0.18, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax1.text(7.45, 5.75, "B. Sloped Leg + Offset Brace", ha="center", va="center", fontsize=8.6, fontweight="bold", color="#0f172a")
+    ax1.annotate("2 cm offset\n(MAX 2/joint!)", xy=(7.85, 3.25), xytext=(8.72, 2.90),
+                 ha="center", fontsize=7.1, fontweight="bold", color="#c2410c",
+                 arrowprops=dict(arrowstyle="->", color="#c2410c", lw=1.1))
+
+    # Bottom trick strip
+    ax1.add_patch(FancyBboxPatch((0.2, 0.15), 9.6, 1.05, boxstyle="round,pad=0.08", fc="#ecfdf5", ec="#16a34a", lw=1.2))
+    ax1.text(5.0, 0.67, "PRO TRICK: Glue A-Frame #2 stacked ON TOP of #1 (wax paper between)\nso all 4 stand legs finish identical height with zero wobble!",
+             ha="center", va="center", fontsize=7.6, fontweight="bold", color="#166534")
+    ax1.set_title("1. Step 1 Corners: Sand + Notch/Bevel + Double Hot-Glue", fontsize=10.2, fontweight="bold")
+    ax1.set_xlim(0, 10)
+    ax1.set_ylim(0, 6.4)
+    ax1.axis("off")
+
+    # ---- Panel 2 (Top Right): Keep Table Bottom & Bearing Top 100% Flat! ----
+    ax2 = fig.add_subplot(gs[0, 1])
+    # Left = WRONG
+    ax2.add_patch(FancyBboxPatch((0.15, 0.25), 4.55, 5.75, boxstyle="round,pad=0.1", fc="#fef2f2", ec="#ef4444", lw=1.3))
+    ax2.text(2.42, 5.62, "AVOID: Bumpy / Rocking", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#b91c1c")
+    ax2.add_patch(Rectangle((0.9, 3.9), 0.6, 1.1, fc="#fca5a5", ec="#dc2626", lw=1.4))
+    ax2.add_patch(Rectangle((3.4, 3.9), 0.6, 1.1, fc="#fca5a5", ec="#dc2626", lw=1.4))
+    ax2.add_patch(Rectangle((0.7, 4.65), 3.5, 0.45, fc="#fdba74", ec="#c2410c", lw=1.4))
+    ax2.text(2.42, 3.38, "Rail ON TOP -> bump tilts bridge!", ha="center", va="center", fontsize=7.1, fontweight="bold", color="#991b1b")
+    ax2.axhline(1.05, color="#334155", lw=2.0)
+    ax2.add_patch(Circle((1.2, 1.30), 0.25, fc="#7dd3fc", ec="#0284c7", lw=1.3))
+    ax2.add_patch(Circle((3.7, 1.30), 0.25, fc="#7dd3fc", ec="#0284c7", lw=1.3))
+    ax2.add_patch(Rectangle((0.8, 1.55), 3.3, 0.45, fc="#cbd5e1", ec="#475569", lw=1.3))
+    ax2.text(2.42, 0.62, "Bar UNDER legs -> stand rocks!", ha="center", va="center", fontsize=7.1, fontweight="bold", color="#991b1b")
+
+    # Right = BEST
+    ax2.add_patch(FancyBboxPatch((5.05, 0.25), 4.80, 5.75, boxstyle="round,pad=0.1", fc="#f0fdf4", ec="#16a34a", lw=1.5))
+    ax2.text(7.45, 5.62, "BEST: Flush Top & Flat Feet!", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#15803d")
+    ax2.add_patch(Rectangle((5.7, 3.85), 0.65, 1.25, fc="#bae6fd", ec="#0284c7", lw=1.5))
+    ax2.add_patch(Rectangle((8.55, 3.85), 0.65, 1.25, fc="#bae6fd", ec="#0284c7", lw=1.5))
+    ax2.add_patch(Rectangle((6.35, 4.50), 2.20, 0.60, fc="#fde68a", ec="#d97706", lw=1.5))
+    ax2.plot([5.4, 9.5], [5.13, 5.13], color="#16a34a", lw=2.2, ls="--")
+    ax2.add_patch(Circle((6.35, 4.80), 0.16, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax2.add_patch(Circle((8.55, 4.80), 0.16, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax2.text(7.45, 3.38, "10.2 cm rung U-notched FLUSH\n-> 100% level bearing plane!", ha="center", va="center", fontsize=7.1, fontweight="bold", color="#166534")
+    ax2.axhline(1.05, color="#334155", lw=2.2)
+    ax2.add_patch(Circle((6.1, 1.30), 0.25, fc="#cbd5e1", ec="#475569", lw=1.4))
+    ax2.add_patch(Circle((8.8, 1.30), 0.25, fc="#cbd5e1", ec="#475569", lw=1.4))
+    ax2.add_patch(Rectangle((5.35, 1.55), 4.2, 0.48, fc="#7dd3fc", ec="#0284c7", lw=1.5))
+    ax2.add_patch(Circle((5.85, 1.55), 0.14, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax2.add_patch(Circle((9.05, 1.55), 0.14, fc="#f59e0b", ec="#b45309", zorder=5))
+    ax2.text(7.45, 0.62, "15 cm bar glued ON TOP of feet\n-> flat A-frame soles grip table!", ha="center", va="center", fontsize=7.1, fontweight="bold", color="#166534")
+
+    ax2.set_title("2. Step 2 Cross-Bars: Flush Top Rungs + Flat Table Feet", fontsize=10.2, fontweight="bold")
+    ax2.set_xlim(0, 10)
+    ax2.set_ylim(0, 6.4)
+    ax2.axis("off")
+
+    # ---- Panel 3 (Bottom Left): Top-Down Aerial Plan of L-Corner Pocket ----
+    ax3 = fig.add_subplot(gs[1, 0])
+    ax3.add_patch(Rectangle((-4.9, -5.875), 5.0, 0.75, fc="#e0f2fe", ec="#0284c7", lw=1.3))
+    ax3.add_patch(Rectangle((-4.9, 5.125), 5.0, 0.75, fc="#e0f2fe", ec="#0284c7", lw=1.3))
+    ax3.add_patch(Rectangle((-3.975, -5.125), 0.75, 10.25, fc="#fef3c7", ec="#d97706", lw=1.2))
+    ax3.add_patch(Rectangle((-1.175, -5.125), 0.75, 10.25, fc="#fef3c7", ec="#d97706", lw=1.2))
+
+    # Inner vertical pole span line kept neatly inside the bridge height
+    ax3.plot([0.1, 0.1], [-6.45, 6.45], color="#0f766e", lw=1.6, ls=":")
+    ax3.text(1.7, 0.0, "51.0+ cm\nOpen Air Gap\n(-> Right Stand)", ha="center", va="center",
+             fontsize=7.6, fontweight="bold", color="#0f766e",
+             bbox=dict(boxstyle="round,pad=0.22", fc="#f0fdfa", ec="#0f766e", lw=0.8))
+
+    # Bridge bottom chords + deck coming from the right
+    ax3.add_patch(Rectangle((-3.5, -4.55), 6.5, 9.10, fc="#fde68a", ec="#b45309", lw=1.0, alpha=0.40))
+    ax3.add_patch(Rectangle((-3.5, -5.375), 6.5, 0.75, fc="#93c5fd", ec="#2563eb", lw=1.5, alpha=0.72))
+    ax3.add_patch(Rectangle((-3.5, 4.625), 6.5, 0.75, fc="#93c5fd", ec="#2563eb", lw=1.5, alpha=0.72))
+    ax3.add_patch(Circle((0.0, -5.0), 0.42, fc="#ef4444", ec="#991b1b", lw=1.3, zorder=6))
+    ax3.add_patch(Circle((0.0, 5.0), 0.42, fc="#ef4444", ec="#991b1b", lw=1.3, zorder=6))
+    ax3.annotate("60° End-Post Heel\n(over vertical pole!)", xy=(0.0, 5.0), xytext=(1.75, 2.75),
+                 ha="center", fontsize=7.4, fontweight="bold", color="#991b1b",
+                 arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.3))
+
+    # Yellow 1.5 mm Paper Shim Gaps
+    ax3.add_patch(Rectangle((-3.6, 5.38), 3.7, 0.14, fc="#fde047", ec="#eab308", lw=0.6))
+    ax3.add_patch(Rectangle((-3.6, -5.52), 3.7, 0.14, fc="#fde047", ec="#eab308", lw=0.6))
+    ax3.add_patch(Rectangle((-3.97, 4.55), 0.15, 0.85, fc="#fde047", ec="#eab308", lw=0.6))
+    ax3.add_patch(Rectangle((-3.97, -5.40), 0.15, 0.85, fc="#fde047", ec="#eab308", lw=0.6))
+
+    # GREEN HORIZONTAL L-CORNER BORDERS
+    ax3.add_patch(Rectangle((-4.9, 5.525), 5.0, 0.75, fc="#86efac", ec="#15803d", lw=1.8, zorder=7))
+    ax3.add_patch(Rectangle((-4.9, -6.275), 5.0, 0.75, fc="#86efac", ec="#15803d", lw=1.8, zorder=7))
+    ax3.add_patch(Rectangle((-4.725, 3.95), 0.75, 1.57, fc="#4ade80", ec="#15803d", lw=1.8, zorder=8))
+    ax3.add_patch(Rectangle((-4.725, -5.52), 0.75, 1.57, fc="#4ade80", ec="#15803d", lw=1.8, zorder=8))
+
+    for gx, gy in [(-4.3, 6.32), (-2.4, 6.32), (-0.5, 6.32), (-4.3, -6.32), (-2.4, -6.32), (-0.5, -6.32),
+                   (-4.72, 5.52), (-4.72, -5.52), (-4.75, 4.65), (-4.75, -4.65)]:
+        ax3.add_patch(Circle((gx, gy), 0.18, fc="#f59e0b", ec="#b45309", zorder=9))
+
+    ax3.annotate("", xy=(-5.6, 3.90), xytext=(-5.6, -3.90),
+                 arrowprops=dict(arrowstyle="<->", color="#15803d", lw=2.0))
+    ax3.text(-6.0, 0.0, "7.9 cm OPEN\nCART GATE\n(No middle bar!)", ha="right", va="center",
+             fontsize=7.6, fontweight="bold", color="#15803d",
+             bbox=dict(boxstyle="round,pad=0.22", fc="#dcfce7", ec="#16a34a"))
+    ax3.text(-2.2, 6.90, "5.0 cm Side Border (glue OUTER seam only!)", ha="center", va="bottom",
+             fontsize=7.8, fontweight="bold", color="#166534")
+    ax3.text(-2.2, -6.90, "1.5 mm Paper Shim inside -> zero pinching, lifts free!", ha="center", va="top",
+             fontsize=7.8, fontweight="bold", color="#b45309")
+
+    ax3.set_title("3. Top-Down View: L-Corner Drop-In Cradle", fontsize=10.2, fontweight="bold")
+    ax3.set_xlim(-10.2, 4.0)
+    ax3.set_ylim(-8.0, 8.0)
+    ax3.set_aspect("equal")
+    ax3.axis("off")
+
+    # ---- Panel 4 (Bottom Right): Magnified 3D Corner Glue-Up Sequence ----
+    ax4 = fig.add_subplot(gs[1, 1])
+    ax4.add_patch(Polygon([(6.7, 1.0), (7.5, 1.0), (7.5, 3.6), (6.7, 3.6)], fc="#cbd5e1", ec="#475569", lw=1.6))
+    ax4.add_patch(Polygon([(1.3, 1.0), (2.15, 1.0), (3.05, 3.6), (2.2, 3.6)], fc="#fecaca", ec="#dc2626", lw=1.6))
+    ax4.add_patch(Polygon([(2.2, 3.4), (7.6, 3.4), (7.6, 4.1), (2.2, 4.1)], fc="#bae6fd", ec="#0284c7", lw=1.7))
+    ax4.add_patch(Polygon([(5.0, 3.4), (5.8, 3.4), (4.4, 1.8), (3.6, 1.8)], fc="#fde68a", ec="#d97706", lw=1.6))
+    ax4.add_patch(Polygon([(2.2, 4.12), (7.6, 4.12), (8.0, 4.78), (2.6, 4.78)], fc="#86efac", ec="#15803d", lw=1.9))
+    ax4.add_patch(Polygon([(2.2, 4.10), (3.0, 4.10), (1.8, 2.75), (1.0, 2.75)], fc="#4ade80", ec="#15803d", lw=1.9))
+    ax4.add_patch(Polygon([(3.2, 4.15), (7.2, 4.15), (6.9, 3.65), (2.9, 3.65)], fc="#93c5fd", ec="#2563eb", lw=1.4, ls="--", alpha=0.55))
+
+    for gx, gy in [(6.75, 3.35), (7.45, 3.35), (2.85, 3.35), (5.05, 3.42),
+                   (3.9, 4.78), (5.7, 4.78), (7.2, 4.78), (2.5, 4.12), (1.95, 3.35)]:
+        ax4.add_patch(Circle((gx, gy), 0.14, fc="#f59e0b", ec="#b45309", zorder=9))
+
+    ax4.annotate("Side Border lies FLAT\n(5 cm parallel seam!)", xy=(6.2, 4.75), xytext=(6.6, 5.70),
+                 ha="center", fontsize=7.9, fontweight="bold", color="#15803d",
+                 arrowprops=dict(arrowstyle="->", color="#15803d", lw=1.4))
+    ax4.annotate("Horizontal Corner Stop\nbutts tight into Side Border\n(Locked L-Pocket!)", xy=(1.7, 3.4), xytext=(0.2, 5.30),
+                 fontsize=7.8, fontweight="bold", color="#166534",
+                 arrowprops=dict(arrowstyle="->", color="#166534", lw=1.4))
+
+    step_box = (
+        "5-STEP CRADLE GLUE SEQUENCE:\n"
+        "1. Sand stand top & border straws (140-grit).\n"
+        "2. Set bridge over 51+ cm gap + 1.5 mm paper shims.\n"
+        "3. Glue 5 cm side borders on OUTER seams only.\n"
+        "4. Glue 1.6 cm stops flat into L-corners.\n"
+        "5. Pull paper & lift bridge out — ZERO sticking!"
+    )
+    ax4.text(5.15, 0.22, step_box, ha="left", va="bottom", fontsize=7.25,
+             bbox=dict(boxstyle="round,pad=0.34", fc="#fffbeb", ec="#d97706", lw=1.2))
+    ax4.set_title("4. Magnified L-Corner Pocket (Horizontal L-Joint)", fontsize=10.2, fontweight="bold")
+    ax4.set_xlim(0, 10)
+    ax4.set_ylim(0, 6.4)
+    ax4.axis("off")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, bbox_inches="tight", dpi=180)
     plt.close(fig)
 
 
@@ -1211,9 +1464,12 @@ def main() -> None:
     make_all_joints_3step_chart(out_png)
     out_piers_png = root / "build_guide" / "06_high_pole_piers_guide.png"
     make_high_pole_piers_chart(out_piers_png)
+    out_corners_png = root / "build_guide" / "07_stand_corners_and_cradle.png"
+    make_stand_corners_cradle_chart(out_corners_png)
     print(f"Generated 3D Build & Joint Guide: {out_html} ({out_html.stat().st_size / 1024:.1f} KB)")
     print(f"Generated 3-Step All-Joints Chart: {out_png}")
     print(f"Generated High-Pole Piers Guide: {out_piers_png}")
+    print(f"Generated Stand Corners & L-Cradle Guide: {out_corners_png}")
 
 
 if __name__ == "__main__":

@@ -101,10 +101,10 @@
       </div>
     </div>
 
-    <!-- MODE 3: 15 CM EASY-BUILD SUPPORT PIERS (3-STEP BUILD) -->
+    <!-- MODE 3: 15 CM EASY-BUILD SUPPORT PIERS (4-STEP BUILD + CORNER CLOSE-UP) -->
     <div id="pierControls" class="card" style="display:none;">
-      <h3>15 cm Easy Poles (Build 2 Identical, ~7–8 Straws Each)</h3>
-      <div class="joint-step-row" id="pierStepGrid"></div>
+      <h3>15 cm Easy Poles (L-Corner Anti-Slip Cradle, ~8–9 Straws/Pier)</h3>
+      <div class="step-grid" id="pierStepGrid"></div>
       <div class="btn-nav">
         <button onclick="prevPierStep()">&larr; Prev</button>
         <button class="primary" onclick="nextPierStep()">Next &rarr;</button>
@@ -139,7 +139,7 @@
 </div>
 
 <script>
-const K_DATA = {"segments": [{"p1": [-3.0, 0.0, -5.0], "p2": [0.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [52.0, 0.0, -5.0], "p2": [55.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [-3.0, 0.0, 5.0], "p2": [0.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [52.0, 0.0, 5.0], "p2": [55.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [0.0, 0.0, -5.0], "p2": [8.667, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_0 (bottom_chord)"}, {"p1": [0.0, 0.0, 5.0], "p2": [8.667, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_0 (bottom_chord)"}, {"p1": [0.0, 0.0, -5.0], "p2": [8.667, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_0 (bracing)"}, {"p1": [8.667, 0.0, -5.0], "p2": [17.333, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_1 (bottom_chord)"}, {"p1": [8.667, 0.0, 5.0], "p2": [17.333, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_1 (bottom_chord)"}, {"p1": [8.667, 0.0, 5.0], "p2": [17.333, 0.0, -5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_1 (bracing)"}, {"p1": [17.333, 0.0, -5.0], "p2": [26.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_2 (bottom_chord)"}, {"p1": [17.333, 0.0, 5.0], "p2": [26.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_2 (bottom_chord)"}, {"p1": [17.333, 0.0, -5.0], "p2": [26.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_2 (bracing)"}, {"p1": [26.0, 0.0, -5.0], "p2": [34.667, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_3 (bottom_chord)"}, {"p1": [26.0, 0.0, 5.0], "p2": [34.667, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_3 (bottom_chord)"}, {"p1": [26.0, 0.0, 5.0], "p2": [34.667, 0.0, -5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_3 (bracing)"}, {"p1": [34.667, 0.0, -5.0], "p2": [43.333, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_4 (bottom_chord)"}, {"p1": [34.667, 0.0, 5.0], "p2": [43.333, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_4 (bottom_chord)"}, {"p1": [34.667, 0.0, -5.0], "p2": [43.333, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_4 (bracing)"}, {"p1": [43.333, 0.0, -5.0], "p2": [52.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_5 (bottom_chord)"}, {"p1": [43.333, 0.0, 5.0], "p2": [52.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_5 (bottom_chord)"}, {"p1": [43.333, 0.0, 5.0], "p2": [52.0, 0.0, -5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_5 (bracing)"}, {"p1": [0.0, 0.0, -5.0], "p2": [0.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_0 (cross_beam)"}, {"p1": [8.667, 0.0, -5.0], "p2": [8.667, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_1 (cross_beam)"}, {"p1": [17.333, 0.0, -5.0], "p2": [17.333, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_2 (cross_beam)"}, {"p1": [26.0, 0.0, -5.0], "p2": [26.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_3 (cross_beam)"}, {"p1": [34.667, 0.0, -5.0], "p2": [34.667, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_4 (cross_beam)"}, {"p1": [43.333, 0.0, -5.0], "p2": [43.333, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_5 (cross_beam)"}, {"p1": [52.0, 0.0, -5.0], "p2": [52.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_6 (cross_beam)"}, {"p1": [8.667, 15.0, -5.0], "p2": [17.333, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_1 (top_chord)"}, {"p1": [8.667, 15.0, 5.0], "p2": [17.333, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_1 (top_chord)"}, {"p1": [17.333, 15.0, -5.0], "p2": [26.0, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_2 (top_chord)"}, {"p1": [17.333, 15.0, 5.0], "p2": [26.0, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_2 (top_chord)"}, {"p1": [26.0, 15.0, -5.0], "p2": [34.667, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_3 (top_chord)"}, {"p1": [26.0, 15.0, 5.0], "p2": [34.667, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_3 (top_chord)"}, {"p1": [34.667, 15.0, -5.0], "p2": [43.333, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_4 (top_chord)"}, {"p1": [34.667, 15.0, 5.0], "p2": [43.333, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_4 (top_chord)"}, {"p1": [0.0, 0.0, -5.0], "p2": [4.333, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L1_F (diagonal)"}, {"p1": [4.333, 7.5, -5.0], "p2": [8.667, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L2_F (diagonal)"}, {"p1": [4.333, 7.5, -5.0], "p2": [8.667, 7.5, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB1_F (bracing)"}, {"p1": [4.333, 7.5, -5.0], "p2": [8.667, 0.0, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB2_F (bracing)"}, {"p1": [52.0, 0.0, -5.0], "p2": [47.667, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R1_F (diagonal)"}, {"p1": [47.667, 7.5, -5.0], "p2": [43.333, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R2_F (diagonal)"}, {"p1": [47.667, 7.5, -5.0], "p2": [43.333, 7.5, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB1_F (bracing)"}, {"p1": [47.667, 7.5, -5.0], "p2": [43.333, 0.0, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB2_F (bracing)"}, {"p1": [8.667, 0.0, -5.0], "p2": [8.667, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_1 (vertical)"}, {"p1": [8.667, 7.5, -5.0], "p2": [8.667, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_1 (vertical)"}, {"p1": [17.333, 0.0, -5.0], "p2": [17.333, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_2 (vertical)"}, {"p1": [17.333, 7.5, -5.0], "p2": [17.333, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_2 (vertical)"}, {"p1": [26.0, 0.0, -5.0], "p2": [26.0, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_3 (vertical)"}, {"p1": [26.0, 7.5, -5.0], "p2": [26.0, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_3 (vertical)"}, {"p1": [34.667, 0.0, -5.0], "p2": [34.667, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_4 (vertical)"}, {"p1": [34.667, 7.5, -5.0], "p2": [34.667, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_4 (vertical)"}, {"p1": [43.333, 0.0, -5.0], "p2": [43.333, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_5 (vertical)"}, {"p1": [43.333, 7.5, -5.0], "p2": [43.333, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_5 (vertical)"}, {"p1": [8.667, 7.5, -5.0], "p2": [17.333, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_F_1 (diagonal)"}, {"p1": [8.667, 7.5, -5.0], "p2": [17.333, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_F_1 (diagonal)"}, {"p1": [17.333, 7.5, -5.0], "p2": [26.0, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_F_2 (diagonal)"}, {"p1": [17.333, 7.5, -5.0], "p2": [26.0, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_F_2 (diagonal)"}, {"p1": [43.333, 7.5, -5.0], "p2": [34.667, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_F_5 (diagonal)"}, {"p1": [43.333, 7.5, -5.0], "p2": [34.667, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_F_5 (diagonal)"}, {"p1": [34.667, 7.5, -5.0], "p2": [26.0, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_F_4 (diagonal)"}, {"p1": [34.667, 7.5, -5.0], "p2": [26.0, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_F_4 (diagonal)"}, {"p1": [0.0, 0.0, 5.0], "p2": [4.333, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L1_B (diagonal)"}, {"p1": [4.333, 7.5, 5.0], "p2": [8.667, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L2_B (diagonal)"}, {"p1": [4.333, 7.5, 5.0], "p2": [8.667, 7.5, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB1_B (bracing)"}, {"p1": [4.333, 7.5, 5.0], "p2": [8.667, 0.0, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB2_B (bracing)"}, {"p1": [52.0, 0.0, 5.0], "p2": [47.667, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R1_B (diagonal)"}, {"p1": [47.667, 7.5, 5.0], "p2": [43.333, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R2_B (diagonal)"}, {"p1": [47.667, 7.5, 5.0], "p2": [43.333, 7.5, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB1_B (bracing)"}, {"p1": [47.667, 7.5, 5.0], "p2": [43.333, 0.0, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB2_B (bracing)"}, {"p1": [8.667, 0.0, 5.0], "p2": [8.667, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_1 (vertical)"}, {"p1": [8.667, 7.5, 5.0], "p2": [8.667, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_1 (vertical)"}, {"p1": [17.333, 0.0, 5.0], "p2": [17.333, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_2 (vertical)"}, {"p1": [17.333, 7.5, 5.0], "p2": [17.333, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_2 (vertical)"}, {"p1": [26.0, 0.0, 5.0], "p2": [26.0, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_3 (vertical)"}, {"p1": [26.0, 7.5, 5.0], "p2": [26.0, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_3 (vertical)"}, {"p1": [34.667, 0.0, 5.0], "p2": [34.667, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_4 (vertical)"}, {"p1": [34.667, 7.5, 5.0], "p2": [34.667, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_4 (vertical)"}, {"p1": [43.333, 0.0, 5.0], "p2": [43.333, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_5 (vertical)"}, {"p1": [43.333, 7.5, 5.0], "p2": [43.333, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_5 (vertical)"}, {"p1": [8.667, 7.5, 5.0], "p2": [17.333, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_B_1 (diagonal)"}, {"p1": [8.667, 7.5, 5.0], "p2": [17.333, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_B_1 (diagonal)"}, {"p1": [17.333, 7.5, 5.0], "p2": [26.0, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_B_2 (diagonal)"}, {"p1": [17.333, 7.5, 5.0], "p2": [26.0, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_B_2 (diagonal)"}, {"p1": [43.333, 7.5, 5.0], "p2": [34.667, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_B_5 (diagonal)"}, {"p1": [43.333, 7.5, 5.0], "p2": [34.667, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_B_5 (diagonal)"}, {"p1": [34.667, 7.5, 5.0], "p2": [26.0, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_B_4 (diagonal)"}, {"p1": [34.667, 7.5, 5.0], "p2": [26.0, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_B_4 (diagonal)"}, {"p1": [8.667, 15.0, -5.0], "p2": [8.667, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_1 (top_strut)"}, {"p1": [17.333, 15.0, -5.0], "p2": [17.333, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_2 (top_strut)"}, {"p1": [26.0, 15.0, -5.0], "p2": [26.0, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_3 (top_strut)"}, {"p1": [34.667, 15.0, -5.0], "p2": [34.667, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_4 (top_strut)"}, {"p1": [43.333, 15.0, -5.0], "p2": [43.333, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_5 (top_strut)"}, {"p1": [8.667, 15.0, -5.0], "p2": [17.333, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_0 (bracing)"}, {"p1": [17.333, 15.0, 5.0], "p2": [26.0, 15.0, -5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_1 (bracing)"}, {"p1": [26.0, 15.0, -5.0], "p2": [34.667, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_2 (bracing)"}, {"p1": [34.667, 15.0, 5.0], "p2": [43.333, 15.0, -5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_3 (bracing)"}], "collars": [{"p": [0.0, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [52.0, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [17.333333333333332, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [26.0, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [34.666666666666664, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [43.33333333333333, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [0.0, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [52.0, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [17.333333333333332, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [26.0, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [34.666666666666664, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [43.33333333333333, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}], "piers_left": [{"p1": [-3.5, -0.75, -5.5], "p2": [0.5, -0.75, -5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [-7.5, -15.0, -5.5], "p2": [0.5, -15.0, -5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [0.5, -15.0, -5.5], "p2": [0.5, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-7.5, -15.0, -5.5], "p2": [-3.5, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-4.5, -15.0, -5.5], "p2": [0.5, -2.75, -5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [-3.5, -0.75, 5.5], "p2": [0.5, -0.75, 5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [-7.5, -15.0, 5.5], "p2": [0.5, -15.0, 5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [0.5, -15.0, 5.5], "p2": [0.5, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-7.5, -15.0, 5.5], "p2": [-3.5, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-4.5, -15.0, 5.5], "p2": [0.5, -2.75, 5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [-6.5, -15.0, -7.5], "p2": [-6.5, -15.0, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [-1.5, -15.0, -7.5], "p2": [-1.5, -15.0, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [-3.0, -0.75, -5.5], "p2": [-3.0, -0.75, 5.5], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [-0.2, -0.75, -5.5], "p2": [-0.2, -0.75, 5.5], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [0.5, -13.0, -5.5], "p2": [0.5, -4.5, 5.5], "step": 3, "kind": "sway_diag", "r": 0.375}, {"p1": [-3.5, -0.05, -5.85], "p2": [0.5, -0.05, -5.85], "step": 3, "kind": "guide", "r": 0.375}, {"p1": [-3.5, -0.05, 5.85], "p2": [0.5, -0.05, 5.85], "step": 3, "kind": "guide", "r": 0.375}], "piers_right": [{"p1": [55.5, -0.75, -5.5], "p2": [51.5, -0.75, -5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [59.5, -15.0, -5.5], "p2": [51.5, -15.0, -5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [51.5, -15.0, -5.5], "p2": [51.5, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [59.5, -15.0, -5.5], "p2": [55.5, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [56.5, -15.0, -5.5], "p2": [51.5, -2.75, -5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [55.5, -0.75, 5.5], "p2": [51.5, -0.75, 5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [59.5, -15.0, 5.5], "p2": [51.5, -15.0, 5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [51.5, -15.0, 5.5], "p2": [51.5, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [59.5, -15.0, 5.5], "p2": [55.5, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [56.5, -15.0, 5.5], "p2": [51.5, -2.75, 5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [58.5, -15.0, -7.5], "p2": [58.5, -15.0, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [53.5, -15.0, -7.5], "p2": [53.5, -15.0, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [55.0, -0.75, -5.5], "p2": [55.0, -0.75, 5.5], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [52.2, -0.75, -5.5], "p2": [52.2, -0.75, 5.5], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [51.5, -13.0, -5.5], "p2": [51.5, -4.5, 5.5], "step": 3, "kind": "sway_diag", "r": 0.375}, {"p1": [55.5, -0.05, -5.85], "p2": [51.5, -0.05, -5.85], "step": 3, "kind": "guide", "r": 0.375}, {"p1": [55.5, -0.05, 5.85], "p2": [51.5, -0.05, 5.85], "step": 3, "kind": "guide", "r": 0.375}]};
+const K_DATA = {"segments": [{"p1": [-3.0, 0.0, -5.0], "p2": [0.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [52.0, 0.0, -5.0], "p2": [55.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [-3.0, 0.0, 5.0], "p2": [0.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [52.0, 0.0, 5.0], "p2": [55.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "Bearing Shoe Ext (3 cm)"}, {"p1": [0.0, 0.0, -5.0], "p2": [8.667, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_0 (bottom_chord)"}, {"p1": [0.0, 0.0, 5.0], "p2": [8.667, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_0 (bottom_chord)"}, {"p1": [0.0, 0.0, -5.0], "p2": [8.667, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_0 (bracing)"}, {"p1": [8.667, 0.0, -5.0], "p2": [17.333, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_1 (bottom_chord)"}, {"p1": [8.667, 0.0, 5.0], "p2": [17.333, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_1 (bottom_chord)"}, {"p1": [8.667, 0.0, 5.0], "p2": [17.333, 0.0, -5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_1 (bracing)"}, {"p1": [17.333, 0.0, -5.0], "p2": [26.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_2 (bottom_chord)"}, {"p1": [17.333, 0.0, 5.0], "p2": [26.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_2 (bottom_chord)"}, {"p1": [17.333, 0.0, -5.0], "p2": [26.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_2 (bracing)"}, {"p1": [26.0, 0.0, -5.0], "p2": [34.667, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_3 (bottom_chord)"}, {"p1": [26.0, 0.0, 5.0], "p2": [34.667, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_3 (bottom_chord)"}, {"p1": [26.0, 0.0, 5.0], "p2": [34.667, 0.0, -5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_3 (bracing)"}, {"p1": [34.667, 0.0, -5.0], "p2": [43.333, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_4 (bottom_chord)"}, {"p1": [34.667, 0.0, 5.0], "p2": [43.333, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_4 (bottom_chord)"}, {"p1": [34.667, 0.0, -5.0], "p2": [43.333, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_4 (bracing)"}, {"p1": [43.333, 0.0, -5.0], "p2": [52.0, 0.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_F_5 (bottom_chord)"}, {"p1": [43.333, 0.0, 5.0], "p2": [52.0, 0.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "BC_B_5 (bottom_chord)"}, {"p1": [43.333, 0.0, 5.0], "p2": [52.0, 0.0, -5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "BLAT_5 (bracing)"}, {"p1": [0.0, 0.0, -5.0], "p2": [0.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_0 (cross_beam)"}, {"p1": [8.667, 0.0, -5.0], "p2": [8.667, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_1 (cross_beam)"}, {"p1": [17.333, 0.0, -5.0], "p2": [17.333, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_2 (cross_beam)"}, {"p1": [26.0, 0.0, -5.0], "p2": [26.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_3 (cross_beam)"}, {"p1": [34.667, 0.0, -5.0], "p2": [34.667, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_4 (cross_beam)"}, {"p1": [43.333, 0.0, -5.0], "p2": [43.333, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_5 (cross_beam)"}, {"p1": [52.0, 0.0, -5.0], "p2": [52.0, 0.0, 5.0], "step": 5, "kind": "deck_frame", "r": 0.375, "label": "CB_6 (cross_beam)"}, {"p1": [8.667, 15.0, -5.0], "p2": [17.333, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_1 (top_chord)"}, {"p1": [8.667, 15.0, 5.0], "p2": [17.333, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_1 (top_chord)"}, {"p1": [17.333, 15.0, -5.0], "p2": [26.0, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_2 (top_chord)"}, {"p1": [17.333, 15.0, 5.0], "p2": [26.0, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_2 (top_chord)"}, {"p1": [26.0, 15.0, -5.0], "p2": [34.667, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_3 (top_chord)"}, {"p1": [26.0, 15.0, 5.0], "p2": [34.667, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_3 (top_chord)"}, {"p1": [34.667, 15.0, -5.0], "p2": [43.333, 15.0, -5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_F_4 (top_chord)"}, {"p1": [34.667, 15.0, 5.0], "p2": [43.333, 15.0, 5.0], "step": 1, "kind": "chord", "r": 0.375, "label": "TC_B_4 (top_chord)"}, {"p1": [0.0, 0.0, -5.0], "p2": [4.333, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L1_F (diagonal)"}, {"p1": [4.333, 7.5, -5.0], "p2": [8.667, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L2_F (diagonal)"}, {"p1": [4.333, 7.5, -5.0], "p2": [8.667, 7.5, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB1_F (bracing)"}, {"p1": [4.333, 7.5, -5.0], "p2": [8.667, 0.0, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB2_F (bracing)"}, {"p1": [52.0, 0.0, -5.0], "p2": [47.667, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R1_F (diagonal)"}, {"p1": [47.667, 7.5, -5.0], "p2": [43.333, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R2_F (diagonal)"}, {"p1": [47.667, 7.5, -5.0], "p2": [43.333, 7.5, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB1_F (bracing)"}, {"p1": [47.667, 7.5, -5.0], "p2": [43.333, 0.0, -5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB2_F (bracing)"}, {"p1": [8.667, 0.0, -5.0], "p2": [8.667, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_1 (vertical)"}, {"p1": [8.667, 7.5, -5.0], "p2": [8.667, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_1 (vertical)"}, {"p1": [17.333, 0.0, -5.0], "p2": [17.333, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_2 (vertical)"}, {"p1": [17.333, 7.5, -5.0], "p2": [17.333, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_2 (vertical)"}, {"p1": [26.0, 0.0, -5.0], "p2": [26.0, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_3 (vertical)"}, {"p1": [26.0, 7.5, -5.0], "p2": [26.0, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_3 (vertical)"}, {"p1": [34.667, 0.0, -5.0], "p2": [34.667, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_4 (vertical)"}, {"p1": [34.667, 7.5, -5.0], "p2": [34.667, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_4 (vertical)"}, {"p1": [43.333, 0.0, -5.0], "p2": [43.333, 7.5, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_F_5 (vertical)"}, {"p1": [43.333, 7.5, -5.0], "p2": [43.333, 15.0, -5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_F_5 (vertical)"}, {"p1": [8.667, 7.5, -5.0], "p2": [17.333, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_F_1 (diagonal)"}, {"p1": [8.667, 7.5, -5.0], "p2": [17.333, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_F_1 (diagonal)"}, {"p1": [17.333, 7.5, -5.0], "p2": [26.0, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_F_2 (diagonal)"}, {"p1": [17.333, 7.5, -5.0], "p2": [26.0, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_F_2 (diagonal)"}, {"p1": [43.333, 7.5, -5.0], "p2": [34.667, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_F_5 (diagonal)"}, {"p1": [43.333, 7.5, -5.0], "p2": [34.667, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_F_5 (diagonal)"}, {"p1": [34.667, 7.5, -5.0], "p2": [26.0, 0.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_F_4 (diagonal)"}, {"p1": [34.667, 7.5, -5.0], "p2": [26.0, 15.0, -5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_F_4 (diagonal)"}, {"p1": [0.0, 0.0, 5.0], "p2": [4.333, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L1_B (diagonal)"}, {"p1": [4.333, 7.5, 5.0], "p2": [8.667, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_L2_B (diagonal)"}, {"p1": [4.333, 7.5, 5.0], "p2": [8.667, 7.5, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB1_B (bracing)"}, {"p1": [4.333, 7.5, 5.0], "p2": [8.667, 0.0, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_LB2_B (bracing)"}, {"p1": [52.0, 0.0, 5.0], "p2": [47.667, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R1_B (diagonal)"}, {"p1": [47.667, 7.5, 5.0], "p2": [43.333, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "EP_R2_B (diagonal)"}, {"p1": [47.667, 7.5, 5.0], "p2": [43.333, 7.5, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB1_B (bracing)"}, {"p1": [47.667, 7.5, 5.0], "p2": [43.333, 0.0, 5.0], "step": 4, "kind": "sub_brace", "r": 0.375, "label": "EP_RB2_B (bracing)"}, {"p1": [8.667, 0.0, 5.0], "p2": [8.667, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_1 (vertical)"}, {"p1": [8.667, 7.5, 5.0], "p2": [8.667, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_1 (vertical)"}, {"p1": [17.333, 0.0, 5.0], "p2": [17.333, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_2 (vertical)"}, {"p1": [17.333, 7.5, 5.0], "p2": [17.333, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_2 (vertical)"}, {"p1": [26.0, 0.0, 5.0], "p2": [26.0, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_3 (vertical)"}, {"p1": [26.0, 7.5, 5.0], "p2": [26.0, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_3 (vertical)"}, {"p1": [34.667, 0.0, 5.0], "p2": [34.667, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_4 (vertical)"}, {"p1": [34.667, 7.5, 5.0], "p2": [34.667, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_4 (vertical)"}, {"p1": [43.333, 0.0, 5.0], "p2": [43.333, 7.5, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VL_B_5 (vertical)"}, {"p1": [43.333, 7.5, 5.0], "p2": [43.333, 15.0, 5.0], "step": 2, "kind": "post", "r": 0.375, "label": "VU_B_5 (vertical)"}, {"p1": [8.667, 7.5, 5.0], "p2": [17.333, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_B_1 (diagonal)"}, {"p1": [8.667, 7.5, 5.0], "p2": [17.333, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_B_1 (diagonal)"}, {"p1": [17.333, 7.5, 5.0], "p2": [26.0, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_D_B_2 (diagonal)"}, {"p1": [17.333, 7.5, 5.0], "p2": [26.0, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KL_U_B_2 (diagonal)"}, {"p1": [43.333, 7.5, 5.0], "p2": [34.667, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_B_5 (diagonal)"}, {"p1": [43.333, 7.5, 5.0], "p2": [34.667, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_B_5 (diagonal)"}, {"p1": [34.667, 7.5, 5.0], "p2": [26.0, 0.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_D_B_4 (diagonal)"}, {"p1": [34.667, 7.5, 5.0], "p2": [26.0, 15.0, 5.0], "step": 3, "kind": "k_diag", "r": 0.375, "label": "KR_U_B_4 (diagonal)"}, {"p1": [8.667, 15.0, -5.0], "p2": [8.667, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_1 (top_strut)"}, {"p1": [17.333, 15.0, -5.0], "p2": [17.333, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_2 (top_strut)"}, {"p1": [26.0, 15.0, -5.0], "p2": [26.0, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_3 (top_strut)"}, {"p1": [34.667, 15.0, -5.0], "p2": [34.667, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_4 (top_strut)"}, {"p1": [43.333, 15.0, -5.0], "p2": [43.333, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TS_5 (top_strut)"}, {"p1": [8.667, 15.0, -5.0], "p2": [17.333, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_0 (bracing)"}, {"p1": [17.333, 15.0, 5.0], "p2": [26.0, 15.0, -5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_1 (bracing)"}, {"p1": [26.0, 15.0, -5.0], "p2": [34.667, 15.0, 5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_2 (bracing)"}, {"p1": [34.667, 15.0, 5.0], "p2": [43.333, 15.0, -5.0], "step": 6, "kind": "top_frame", "r": 0.375, "label": "TLAT_3 (bracing)"}], "collars": [{"p": [0.0, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [52.0, 0.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [17.333333333333332, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [26.0, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [34.666666666666664, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [43.33333333333333, 15.0, -5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 7.5, -5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [0.0, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [52.0, 0.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [8.666666666666666, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [17.333333333333332, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [17.333333333333332, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [26.0, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [26.0, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [34.666666666666664, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [34.666666666666664, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}, {"p": [43.33333333333333, 15.0, 5.0], "dir": [1.0, 0.0, 0.0], "step": 2}, {"p": [43.33333333333333, 7.5, 5.0], "dir": [0.0, 1.0, 0.0], "step": 3}], "piers_left": [{"p1": [-4.9, -0.75, -5.5], "p2": [0.1, -0.75, -5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [-11.9, -15.0, -5.5], "p2": [0.1, -15.0, -5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [0.1, -15.0, -5.5], "p2": [0.1, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-11.9, -15.0, -5.5], "p2": [-4.9, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-6.9, -15.0, -5.5], "p2": [0.1, -2.75, -5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [-4.9, -0.75, 5.5], "p2": [0.1, -0.75, 5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [-11.9, -15.0, 5.5], "p2": [0.1, -15.0, 5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [0.1, -15.0, 5.5], "p2": [0.1, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-11.9, -15.0, 5.5], "p2": [-4.9, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [-6.9, -15.0, 5.5], "p2": [0.1, -2.75, 5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [-10.5, -14.25, -7.5], "p2": [-10.5, -14.25, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [-1.5, -14.25, -7.5], "p2": [-1.5, -14.25, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [-3.6, -0.75, -5.12], "p2": [-3.6, -0.75, 5.12], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [-0.8, -0.75, -5.12], "p2": [-0.8, -0.75, 5.12], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [0.1, -13.0, -5.5], "p2": [0.1, -4.5, 5.5], "step": 3, "kind": "sway_diag", "r": 0.375}, {"p1": [-4.9, -0.05, -5.9], "p2": [0.1, -0.05, -5.9], "step": 3, "kind": "guide", "r": 0.375}, {"p1": [-4.9, -0.05, 5.9], "p2": [0.1, -0.05, 5.9], "step": 3, "kind": "guide", "r": 0.375}, {"p1": [-4.35, -0.05, -5.52], "p2": [-4.35, -0.05, -3.95], "step": 3, "kind": "corner_stop", "r": 0.375}, {"p1": [-4.35, -0.05, 3.95], "p2": [-4.35, -0.05, 5.52], "step": 3, "kind": "corner_stop", "r": 0.375}], "piers_right": [{"p1": [56.9, -0.75, -5.5], "p2": [51.9, -0.75, -5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [63.9, -15.0, -5.5], "p2": [51.9, -15.0, -5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [51.9, -15.0, -5.5], "p2": [51.9, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [63.9, -15.0, -5.5], "p2": [56.9, -0.75, -5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [58.9, -15.0, -5.5], "p2": [51.9, -2.75, -5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [56.9, -0.75, 5.5], "p2": [51.9, -0.75, 5.5], "step": 1, "kind": "frame_cap", "r": 0.375}, {"p1": [63.9, -15.0, 5.5], "p2": [51.9, -15.0, 5.5], "step": 1, "kind": "frame_foot", "r": 0.375}, {"p1": [51.9, -15.0, 5.5], "p2": [51.9, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [63.9, -15.0, 5.5], "p2": [56.9, -0.75, 5.5], "step": 1, "kind": "pole", "r": 0.375}, {"p1": [58.9, -15.0, 5.5], "p2": [51.9, -2.75, 5.5], "step": 1, "kind": "frame_diag", "r": 0.375}, {"p1": [62.5, -14.25, -7.5], "p2": [62.5, -14.25, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [53.5, -14.25, -7.5], "p2": [53.5, -14.25, 7.5], "step": 2, "kind": "wide_foot", "r": 0.375}, {"p1": [55.6, -0.75, -5.12], "p2": [55.6, -0.75, 5.12], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [52.8, -0.75, -5.12], "p2": [52.8, -0.75, 5.12], "step": 2, "kind": "saddle", "r": 0.375}, {"p1": [51.9, -13.0, -5.5], "p2": [51.9, -4.5, 5.5], "step": 3, "kind": "sway_diag", "r": 0.375}, {"p1": [56.9, -0.05, -5.9], "p2": [51.9, -0.05, -5.9], "step": 3, "kind": "guide", "r": 0.375}, {"p1": [56.9, -0.05, 5.9], "p2": [51.9, -0.05, 5.9], "step": 3, "kind": "guide", "r": 0.375}, {"p1": [56.35, -0.05, -5.52], "p2": [56.35, -0.05, -3.95], "step": 3, "kind": "corner_stop", "r": 0.375}, {"p1": [56.35, -0.05, 3.95], "p2": [56.35, -0.05, 5.52], "step": 3, "kind": "corner_stop", "r": 0.375}]};
 
 let currentMode = "bridge"; // "bridge" | "joint" | "pier"
 let bridgeStep = 1;         // 1..8
@@ -235,10 +235,10 @@ const BRIDGE_STEPS = [
     badges: [["b-green", "FINAL AUDIT"], ["b-blue", "Free-Resting on 15 cm Poles"]],
     title: "Step 8: Weigh (< 150 g) & Rest Freely on Two 15 cm Straw Piers",
     bullets: [
-      "<b>Weigh Bridge ONLY:</b> Verify bridge mass <= 150.0 g (target ~82 g calibrated) BEFORE placing it on the two piers.",
-      "<b>51.0 cm Clear Span:</b> Stand the two easy <b>15 cm High-Pole Piers</b> (see <b>Tab 3</b>) on a flat table with their inner vertical poles <b>51.0 cm apart</b> (>= 50.0 cm guaranteed from table to top!).",
-      "<b>Rest Freely (ZERO Glue!):</b> Set the 3.5 cm bearing ends straight onto each pier's flat 2-rail top saddle (inside the 11 cm side guides—never glued or socketed!).",
-      "Roll the 500 g cart smoothly end-to-end while filming & reading deflection."
+      "<b>Weigh Bridge ONLY:</b> Verify bridge mass <= 150.0 g BEFORE placing it on the two piers.",
+      "<b>51.0 cm Clear Span:</b> Stand the two <b>15 cm Anti-Tip Piers</b> (<b>Tab 3</b>) on a flat table with their inner vertical poles <b>51.0 cm clear air gap</b> apart (&gt;= 50.0 cm guaranteed!).",
+      "<b>Drop Into L-Corner Cradle (ZERO Glue!):</b> Rest both 60° end-post heels + 3.5 cm bearing tails straight inside the 4 horizontal L-corner border stops—loose fit lifts cleanly off for weigh-in!",
+      "Roll the 500 g cart smoothly through the 8 cm open center gate while filming &amp; reading deflection."
     ]
   }
 ];
@@ -246,35 +246,46 @@ const BRIDGE_STEPS = [
 const PIER_STEPS = [
   {
     step: 1,
-    short: "1. Two A-Frames",
-    badges: [["b-blue", "BUILD FLAT ON TABLE"], ["b-green", "Max 2 Straws / Joint!"]],
-    title: "Pier Step 1: Glue 2 Flat Side A-Frames (15 cm High, 5 Cuts Each)",
+    short: "1. A-Frames",
+    badges: [["b-blue", "STACK FLAT ON WAX PAPER"], ["b-green", "Max 2 Straws / Joint!"]],
+    title: "Pier Step 1: Glue 2 Flat A-Frames Stacked (Identical Height!)",
     bullets: [
-      "Build 2 identical flat frames on wax paper: <b>4.0 cm</b> top cap + <b>8.0 cm</b> bottom foot + <b>14.3 cm</b> vertical pole + <b>14.8 cm</b> sloped outer pole.",
-      "Glue <b>1× 13.2 cm offset diagonal</b> from <b>x=-4.5</b> on the foot up to <b>2 cm below the top</b> on the vertical pole—notice EVERY joint has at most <b>2 straws</b>!",
-      "At 15 cm height, your 7.5 mm straw holds 3.3 kg/leg, so zero mid-height ring is needed."
+      "Cut per A-frame: <b>5.0 cm</b> top cap + <b>12.0 cm</b> bottom foot + <b>14.3 cm</b> vertical pole + <b>15.9 cm</b> sloped outer pole + <b>14.1 cm</b> offset diagonal (x=-6.9 up to 2 cm below top).",
+      "<b>Corner Method:</b> Scuff contact zones with <b>140-grit</b> sandpaper, cut shallow <b>U-notches / matching bevels</b>, hold flat on wax paper, and glue front &amp; back pockets with neat low-temp hot glue beads.",
+      "<b>Anti-Wobble Trick:</b> Tape wax paper over A-Frame #1 and glue A-Frame #2 directly on top so all 4 legs match identically!"
     ]
   },
   {
     step: 2,
-    short: "2. Connect 11 cm",
-    badges: [["b-blue", "STAND UPRIGHT"], ["b-green", "15 cm Wide Anti-Tip Base"]],
-    title: "Pier Step 2: Join Both Frames with 15 cm Bottom Feet & 11 cm Top Rails",
+    short: "2. Base & Top",
+    badges: [["b-blue", "FLAT FEET & TOP"], ["b-green", "15 cm Wide Anti-Tip Base"]],
+    title: "Pier Step 2: Join 11 cm Apart (Keep Both Table & Top Faces Flat!)",
     bullets: [
       "Stand both A-frames upright <b>11.0 cm apart</b>.",
-      "Glue <b>2× 15.0 cm bottom foot cross-bars</b> across the feet at <b>x=-6.5</b> and <b>x=-1.5 cm</b> (let them stick out <b>2.0 cm</b> front & back for a rock-solid 15 cm wide base—max 2 straws/joint!).",
-      "Glue <b>2× 11.0 cm top bearing rails</b> across the top at <b>x=-3.0</b> and <b>x=-0.2 cm</b> right where the bridge ends will sit."
+      "<b>Bottom Feet:</b> Glue <b>2× 15.0 cm</b> anti-tip cross-bars <b>ON TOP</b> of the A-frame feet (x=-10.5 &amp; -1.5, +2 cm overhang front/back)—this keeps the underside <b>100% flat on the table</b> so it never rocks!",
+      "<b>Flush Top Rails:</b> U-notch and glue <b>2× 10.2 cm</b> bearing rails <b>between</b> the A-frame top caps (not sticking above!) so the bridge lands on a dead-level top platform."
     ]
   },
   {
     step: 3,
-    short: "3. Lock & Cradle",
-    badges: [["b-green", "READY TO TEST"], ["b-amber", "~7–8 Straws Total / Pier"]],
-    title: "Pier Step 3: Add 1 Cross Sway Brace + Top Guides (Bridge Rests Freely)",
+    short: "3. L-Borders",
+    badges: [["b-green", "DROP-IN CRADLE"], ["b-amber", "8 cm Center Gate Open"]],
+    title: "Pier Step 3: Cross Brace + Horizontal L-Corner Anti-Slip Borders",
     bullets: [
-      "Add just <b>1× 13.9 cm offset cross-brace</b> diagonally between the two inner vertical poles (e.g. y=-13.0 front up to y=-4.5 back—still strictly 2 straws per joint!).",
-      "Add <b>2× 4.0 cm outer side-guide rails</b> at z = ±5.85 cm on the pier ONLY so the 10.0 cm bridge rests loosely inside with zero glue or sockets.",
-      "Build 2 identical 15 cm piers (total ~7–8 straws each, zero splices) spaced <b>51.0 cm clear gap</b> apart!"
+      "Glue <b>1× 13.9 cm</b> cross sway diagonal between the two inner vertical poles (y=-13.0 front to y=-4.5 back—max 2 straws/joint!).",
+      "Dry-fit your bridge + a <b>1.5 mm folded paper spacer</b> around the ends so it never pinches.",
+      "Glue <b>2× 5.0 cm side borders</b> flat along the outer top seams + <b>2× 1.6 cm outer corner end-stops</b> horizontally behind ONLY the two chords—forming locked <b>L-corner pockets</b> with an <b>8.0 cm open gate</b> for the 500 g cart!"
+    ]
+  },
+  {
+    step: 4,
+    short: "4. Corner Zoom",
+    badges: [["b-blue", "CLOSE-UP: ONE TOP CORNER"], ["b-green", "Zero Glue to Bridge!"]],
+    title: "Corner Connection Close-Up: How the Flat L-Pocket Glues Together",
+    bullets: [
+      "<b>Top Cap + Bearing Rail:</b> U-notched <b>10.2 cm</b> rung sits flush inside the <b>5.0 cm</b> top cap, bonded on sanded plastic with orange hot-glue fillets (flat top!).",
+      "<b>Side Border (5.0 cm):</b> Lies flat horizontally along the outer top edge—<b>glue on OUTER seam only</b> (keep inside face smooth!).",
+      "<b>Corner Stop (1.6 cm):</b> Lies flat horizontally against the outer end &amp; butts tight into the side border (<b>L-joint</b>). Never glue vertical pegs—horizontal L-joints have ~5x more glue area!"
     ]
   }
 ];
@@ -545,7 +556,7 @@ function renderBridgeMode() {
     addBox(traces, -3.0, 55.0, -4.55, 4.55, 0.35, 0.62, "#f59e0b", bridgeStep === 7 ? 0.92 : 0.75);
   }
 
-  // Step 8: Two 15 cm Easy-Build Straw Support Piers (51.0 cm clear span!) + Tabletop + 500 g Cart
+  // Step 8: Two 15 cm Easy-Build Straw Support Piers (51.05 cm clear span!) + Tabletop + 500 g Cart
   if (bridgeStep === 8) {
     [K_DATA.piers_left, K_DATA.piers_right].forEach((pier) => {
       pier.forEach((s) => {
@@ -553,20 +564,20 @@ function renderBridgeMode() {
                 : s.kind === "pole" ? "#0f766e"
                 : s.kind === "frame_diag" || s.kind === "sway_diag" ? "#f97316"
                 : s.kind === "wide_foot" ? "#0284c7"
-                : s.kind === "guide" ? "#16a34a"
+                : (s.kind === "guide" || s.kind === "corner_stop") ? "#16a34a"
                 : "#d97706";
         addCylinder(traces, toP(s.p1), toP(s.p2), s.r, c, 0.95, 8);
       });
     });
     // Tabletop slab below the 15 cm piers + 500 g moving cart at mid-span
-    addBox(traces, -11.0, 63.0, -11.0, 11.0, -16.2, -15.38, "#cbd5e1", 0.55);
+    addBox(traces, -14.5, 66.5, -11.0, 11.0, -16.2, -15.38, "#cbd5e1", 0.55);
     addBox(traces, 22.0, 30.0, -3.0, 3.0, 0.70, 4.2, "#1e293b", 0.95);
   }
 
   const layout = {
     margin: { l: 0, r: 0, t: 10, b: 0 },
     scene: {
-      xaxis: { title: "Span X (cm)", range: [-11, 63] },
+      xaxis: { title: "Span X (cm)", range: [-15, 67] },
       yaxis: { title: "Width Z (cm)", range: [-11, 11] },
       zaxis: { title: "Height Y (cm)", range: bridgeStep === 8 ? [-17, 19] : [-2, 20] },
       aspectmode: "data",
@@ -714,59 +725,108 @@ function renderJointMode() {
     `<span><i class="dot" style="background:#f59e0b;"></i>Glue bead / deck</span>`;
 }
 
-// ---------- Render Mode 3: 15 cm Easy-Build Support Pier (Steps 1..3, Max 2 Straws/Joint!) ----------
+// ---------- Render Mode 3: 15 cm Support Pier (Steps 1..3 Full + Step 4 Zoomed L-Corner Joint!) ----------
 function renderPierMode() {
   const traces = [];
-  // Table surface outline at y = -15.0
-  addBox(traces, -9.5, 3.5, -10.0, 10.0, -15.85, -15.38, "#e2e8f0", 0.65);
+  let layout;
 
-  K_DATA.piers_left.forEach((s) => {
-    if (s.step > pierStep) return;
-    const isCurrent = s.step === pierStep;
-    const col = isCurrent
-      ? (s.kind === "pole" || s.kind === "frame_cap" || s.kind === "frame_foot" ? "#ef4444"
-         : s.kind === "frame_diag" || s.kind === "sway_diag" ? "#f97316"
-         : s.kind === "wide_foot" ? "#0284c7"
-         : s.kind === "guide" ? "#16a34a"
-         : "#d97706")
-      : "#94a3b8";
-    addCylinder(traces, toP(s.p1), toP(s.p2), s.r, col, isCurrent ? 1.0 : 0.72, 12);
-  });
+  if (pierStep < 4) {
+    // Table surface outline below -15.0 (bottom of straws = -15.375)
+    addBox(traces, -14.0, 3.5, -10.0, 10.0, -15.85, -15.38, "#e2e8f0", 0.65);
 
-  // In Step 3, render ghost outline of left end of K-Truss Bridge resting freely on saddle!
-  if (pierStep === 3) {
-    K_DATA.segments.forEach((seg) => {
-      if (seg.p1[0] > 9.5 && seg.p2[0] > 9.5) return;
-      const p1 = [Math.min(seg.p1[0], 6.5), seg.p1[1], seg.p1[2]];
-      const p2 = [Math.min(seg.p2[0], 6.5), seg.p2[1], seg.p2[2]];
-      if (Math.hypot(p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2]) > 0.2) {
-        addCylinder(traces, toP(p1), toP(p2), 0.36, "#38bdf8", 0.35, 8);
-      }
+    K_DATA.piers_left.forEach((s) => {
+      if (s.step > pierStep) return;
+      const isCurrent = s.step === pierStep;
+      const col = isCurrent
+        ? (s.kind === "pole" || s.kind === "frame_cap" || s.kind === "frame_foot" ? "#ef4444"
+           : s.kind === "frame_diag" || s.kind === "sway_diag" ? "#f97316"
+           : s.kind === "wide_foot" ? "#0284c7"
+           : s.kind === "guide" ? "#16a34a"
+           : s.kind === "corner_stop" ? "#22c55e"
+           : "#d97706")
+        : "#94a3b8";
+      addCylinder(traces, toP(s.p1), toP(s.p2), s.r, col, isCurrent ? 1.0 : 0.72, 12);
     });
-  }
 
-  const layout = {
-    margin: { l: 0, r: 0, t: 10, b: 0 },
-    scene: {
-      xaxis: { title: "Span X (cm)", range: [-10.0, 7.5] },
-      yaxis: { title: "Width Z (cm)", range: [-10.5, 10.5] },
-      zaxis: { title: "Height Y (cm)", range: [-16.5, 9.0] },
-      aspectmode: "data",
-      camera: { eye: { x: 1.85, y: -2.05, z: 0.95 }, center: { x: 0.0, y: 0.0, z: -0.02 } }
-    },
-    uirevision: "pier_mode_15"
-  };
+    // In Step 3, render ghost outline of left end of K-Truss Bridge resting freely inside L-corner cradle!
+    if (pierStep === 3) {
+      K_DATA.segments.forEach((seg) => {
+        if (seg.p1[0] > 9.5 && seg.p2[0] > 9.5) return;
+        const p1 = [Math.min(seg.p1[0], 6.5), seg.p1[1], seg.p1[2]];
+        const p2 = [Math.min(seg.p2[0], 6.5), seg.p2[1], seg.p2[2]];
+        if (Math.hypot(p2[0]-p1[0], p2[1]-p1[1], p2[2]-p1[2]) > 0.2) {
+          addCylinder(traces, toP(p1), toP(p2), 0.36, "#38bdf8", 0.35, 8);
+        }
+      });
+    }
+
+    layout = {
+      margin: { l: 0, r: 0, t: 10, b: 0 },
+      scene: {
+        xaxis: { title: "Span X (cm)", range: [-14.0, 7.5] },
+        yaxis: { title: "Width Z (cm)", range: [-10.5, 10.5] },
+        zaxis: { title: "Height Y (cm)", range: [-16.5, 9.0] },
+        aspectmode: "data",
+        camera: { eye: { x: 1.85, y: -2.05, z: 0.95 }, center: { x: 0.0, y: 0.0, z: -0.02 } }
+      },
+      uirevision: "pier_mode_15_full"
+    };
+  } else {
+    // Step 4: Zoomed-in 3D Close-Up of ONE Outer Top Corner (Back corner z=+5.5, x=-4.9..0.1)
+    addCylinder(traces, toP([0.1, -4.8, 5.5]), toP([0.1, -0.75, 5.5]), 0.375, "#475569", 1.0, 14);
+    addCylinder(traces, toP([-6.89, -4.8, 5.5]), toP([-4.9, -0.75, 5.5]), 0.375, "#dc2626", 1.0, 14);
+    addCylinder(traces, toP([-4.9, -0.75, 5.5]), toP([0.1, -0.75, 5.5]), 0.375, "#0284c7", 1.0, 16);
+    addCylinder(traces, toP([-3.6, -0.75, 1.8]), toP([-3.6, -0.75, 5.12]), 0.375, "#d97706", 1.0, 14);
+    addCylinder(traces, toP([-0.8, -0.75, 1.8]), toP([-0.8, -0.75, 5.12]), 0.375, "#d97706", 1.0, 14);
+
+    // Horizontal L-Corner Cradle Borders (Side border z=5.90 + End-stop z=3.95..5.52)
+    addCylinder(traces, toP([-4.9, -0.05, 5.90]), toP([0.1, -0.05, 5.90]), 0.375, "#16a34a", 1.0, 16);
+    addCylinder(traces, toP([-4.35, -0.05, 3.95]), toP([-4.35, -0.05, 5.52]), 0.375, "#22c55e", 1.0, 16);
+
+    // Orange Low-Temp Hot-Glue Fillet Beads (corner pockets + flush rungs + OUTER border seams only!)
+    [
+      [0.1, -1.12, 5.12], [0.1, -1.12, 5.88], [-4.9, -1.12, 5.12], [-4.9, -1.12, 5.88],
+      [-3.6, -0.75, 5.12], [-0.8, -0.75, 5.12],
+      [-4.2, -0.38, 6.18], [-2.4, -0.38, 6.18], [-0.6, -0.38, 6.18],
+      [-4.35, -0.40, 4.75], [-4.68, -0.05, 5.52]
+    ].forEach((pt) => addGlueBead(traces, toP(pt), 9));
+
+    // Temporary 1.5 mm Folded Paper Spacer Shims (pull out after glue cools!)
+    addBox(traces, -3.5, 0.2, 5.38, 5.52, -0.35, 0.35, "#fde047", 0.72);
+    addBox(traces, -3.97, -3.82, 4.45, 5.38, -0.35, 0.35, "#fde047", 0.72);
+
+    // Ghost Blue Bridge Corner resting loosely inside L-Cradle (3.5 cm tail + 60 deg post + cross-beam)
+    addCylinder(traces, toP([-3.5, 0.0, 5.0]), toP([1.8, 0.0, 5.0]), 0.375, "#38bdf8", 0.42, 12);
+    addCylinder(traces, toP([0.0, 0.0, 5.0]), toP([1.3, 2.25, 5.0]), 0.375, "#38bdf8", 0.42, 12);
+    addCylinder(traces, toP([0.0, 0.0, 1.8]), toP([0.0, 0.0, 5.0]), 0.375, "#38bdf8", 0.35, 10);
+
+    layout = {
+      margin: { l: 0, r: 0, t: 10, b: 0 },
+      scene: {
+        xaxis: { title: "Span X (cm)", range: [-7.2, 2.2] },
+        yaxis: { title: "Width Z (cm)", range: [1.5, 7.6] },
+        zaxis: { title: "Height Y (cm)", range: [-5.2, 2.6] },
+        aspectmode: "data",
+        camera: { eye: { x: -1.45, y: 1.65, z: 1.20 }, center: { x: 0.0, y: 0.0, z: -0.02 } }
+      },
+      uirevision: "pier_mode_15_zoom"
+    };
+  }
   Plotly.react("view3d", traces, layout, { responsive: true });
 
   const st = PIER_STEPS[pierStep - 1];
   document.getElementById("instrBadges").innerHTML = st.badges.map(([cls, txt]) => `<span class="badge ${cls}">${txt}</span>`).join("");
   document.getElementById("instrTitle").textContent = st.title;
   document.getElementById("instrBody").innerHTML = "<ul>" + st.bullets.map(b => `<li>${b}</li>`).join("") + "</ul>";
-  document.getElementById("legendBox").innerHTML =
-    `<span><i class="dot" style="background:#ef4444;"></i>Side A-Frames</span>` +
-    `<span><i class="dot" style="background:#f97316;"></i>Offset Diagonals (2/joint)</span>` +
-    `<span><i class="dot" style="background:#0284c7;"></i>15 cm Feet & Saddle</span>` +
-    `<span><i class="dot" style="background:#16a34a;"></i>Free Side Guides</span>`;
+  document.getElementById("legendBox").innerHTML = pierStep < 4
+    ? `<span><i class="dot" style="background:#ef4444;"></i>Side A-Frames</span>` +
+      `<span><i class="dot" style="background:#f97316;"></i>Offset Diagonals (2/joint)</span>` +
+      `<span><i class="dot" style="background:#0284c7;"></i>15 cm Feet & Saddle</span>` +
+      `<span><i class="dot" style="background:#16a34a;"></i>L-Corner Borders</span>`
+    : `<span><i class="dot" style="background:#0284c7;"></i>Top Cap & Bearing Rails</span>` +
+      `<span><i class="dot" style="background:#16a34a;"></i>Side & End L-Borders</span>` +
+      `<span><i class="dot" style="background:#f59e0b;"></i>Hot-Glue Fillets (Outer!)</span>` +
+      `<span><i class="dot" style="background:#fde047;"></i>1.5 mm Paper Shim</span>`;
 }
 
 // ---------- UI Wiring ----------
@@ -821,7 +881,7 @@ function nextBridgeStep() { bridgeStep = Math.min(8, bridgeStep + 1); syncUI(); 
 function prevJointStep() { jointStep = Math.max(1, jointStep - 1); syncUI(); }
 function nextJointStep() { jointStep = Math.min(3, jointStep + 1); syncUI(); }
 function prevPierStep() { pierStep = Math.max(1, pierStep - 1); syncUI(); }
-function nextPierStep() { pierStep = Math.min(3, pierStep + 1); syncUI(); }
+function nextPierStep() { pierStep = Math.min(4, pierStep + 1); syncUI(); }
 
 function syncUI() {
   Array.from(bridgeGrid.children).forEach((b, i) => b.classList.toggle("active", i + 1 === bridgeStep));
